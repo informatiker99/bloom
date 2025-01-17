@@ -6,44 +6,47 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 
 export const signUpAction = async (formData: FormData) => {
-  const email = formData.get("email")?.toString();
-  const password = formData.get("password")?.toString();
-  const phoneNumber = formData.get("phoneNumber");
   const supabase = await createClient();
+
   const origin = (await headers()).get("origin");
 
-  if (!email || !password || !phoneNumber) {
-    return encodedRedirect(
-      "error",
-      "/sign-up",
-      "Email and password are required"
-    );
-  }
+  const email = formData.get("email")?.toString()!;
+  const fullname = formData.get("fullname")?.toString();
+  const password = formData.get("password")?.toString()!;
+  const phoneNumber = formData.get("phoneNumber");
+  const address = formData.get("address");
+  const postalCode = formData.get("postalCode");
 
-  const { error } = await supabase.auth.signUp({
+  console.log(formData);
+
+  // if (!email || !password || !phoneNumber || fullname) {
+  //   return encodedRedirect(
+  //     "error",
+  //     "/signup",
+  //     "Email and password are required"
+  //   );
+  // }
+
+  const { error, data } = await supabase.auth.signUp({
     email,
     password,
-    options: {
-      emailRedirectTo: `${origin}/auth/callback`,
-    },
   });
+  console.log(data);
 
   if (error) {
     console.error(error.code + " " + error.message);
-    return encodedRedirect("error", "/sign-up", error.message);
+    return encodedRedirect("error", "/signup", error.message);
   } else {
     const { data: user } = await supabase.from("users").insert([
       {
         email,
         password,
         phoneNumber,
+        fullname,
+        address,
+        postalCode,
       },
     ]);
-    return encodedRedirect(
-      "success",
-      "/sign-up",
-      "Thanks for signing up! Please check your email for a verification link."
-    );
   }
 };
 
@@ -138,5 +141,5 @@ export const resetPasswordAction = async (formData: FormData) => {
 export const signOutAction = async () => {
   const supabase = await createClient();
   await supabase.auth.signOut();
-  return redirect("/sign-in");
+  return redirect("/signin");
 };

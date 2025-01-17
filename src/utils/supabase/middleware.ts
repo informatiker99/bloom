@@ -45,8 +45,8 @@ export const updateSession = async (request: NextRequest) => {
       return NextResponse.redirect(new URL("/dashboard", request.url));
     }
 
-    if(request.nextUrl.pathname==='forget-password' ) {  
-    }
+    // if(request.nextUrl.pathname==='forget-password' ) {  
+    // }
 
     return response;
   } catch (e) {
