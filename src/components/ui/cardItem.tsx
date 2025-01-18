@@ -2,8 +2,27 @@ import Image from "next/image";
 import React from "react";
 import { Button } from "./button";
 import Icon from "./icon";
+import { createClient } from "@/utils/supabase/client";
+import { useToast } from "@/hooks/use-toast";
 
 const CardItem = ({ cardInfo }: any) => {
+  console.log(cardInfo.id);
+
+  const handleDeleteItem = async () => {
+    const supabase = await createClient();
+    const { error, data, status } = await supabase
+      .from("shopping_cart")
+      .delete()
+      .eq("id", cardInfo.id);
+    if (status == 214) {
+      toast({
+        title: "آیتم مورد نظر حذف گردید",
+        description: "",
+      });
+    }
+    console.log(status);
+  };
+  const { toast } = useToast();
   return (
     <div className="flex flex-col items-center border gap-2 rounded-lg p-1 justify-center">
       <div className="flex flex-col gap-2">
@@ -23,7 +42,7 @@ const CardItem = ({ cardInfo }: any) => {
             <Button variant={"secondary"}>-</Button>
           </div>
           <div>
-            <Button variant={"secondary"}>
+            <Button variant={"secondary"} onClick={handleDeleteItem}>
               <Icon name="trash"></Icon>
             </Button>
           </div>

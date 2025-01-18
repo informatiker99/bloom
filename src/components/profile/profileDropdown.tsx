@@ -27,7 +27,7 @@ const ProfileDropdown = () => {
 
   useEffect(() => {
     handleUserCheck();
-  }, [userState]);
+  }, []);
 
   return (
     <div>

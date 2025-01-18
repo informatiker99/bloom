@@ -8,6 +8,7 @@ import Icon from "../ui/icon";
 import ShoppingCard from "../ui/shoppingCard";
 
 import ProfileDropdown from "../profile/profileDropdown";
+import MobileSheetHeader from "../ui/mobileSheetHeader";
 
 const Header = () => {
   const headerLinks = [
@@ -21,7 +22,8 @@ const Header = () => {
     <header className="w-full flex items-center justify-between p-3 relative ">
       {/* Navigation Links */}
       <nav className="w-1/2 flex items-center justify-between py-2">
-        <Icon name={"menu"} className="md:hidden" />
+        {/* <Icon name={"menu"} className="md:hidden" /> */}
+        <MobileSheetHeader />
         <ul className="hidden md:flex">
           {headerLinks.map((linkItem) => (
             <li key={linkItem.id} className="cursor-pointer px-4">

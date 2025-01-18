@@ -1,9 +1,27 @@
-import React from 'react'
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { signInAction } from "@/serverActions/actions";
+import React from "react";
 
-const page = () => {
+const page = async () => {
   return (
-    <div>The login page</div>
-  )
-}
+    <div className="flex w-full justify-center ">
+      <form action={signInAction} className="flex flex-col items-center w-1/2">
+        <div className="w-full">
+          <Label>ایمیل </Label>
+          <Input name="email"></Input>
+        </div>
+        <div className="w-full">
+          <Label>کلمه عبور</Label>
+          <Input name="password"></Input>
+        </div>
+        <div className="p-2 w-full flex justify-center">
+          <Button type="submit">ورود</Button>
+        </div>
+      </form>
+    </div>
+  );
+};
 
-export default page
+export default page;
