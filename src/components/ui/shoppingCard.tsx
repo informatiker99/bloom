@@ -1,4 +1,5 @@
-import React from "react";
+"use client";
+import React, { useEffect, useState } from "react";
 import {
   Drawer,
   DrawerClose,
@@ -11,26 +12,72 @@ import {
 } from "@/components/ui/drawer";
 import { Button } from "./button";
 import Icon from "./icon";
+import { createClient } from "@/utils/supabase/client";
+import Link from "next/link";
+import CardItem from "./cardItem";
 
 const ShoppingCard = () => {
-  
+  const [isuserLogin, setIsUserLogin] = useState<any>(null);
+  const [shoppingCard, setShoppingCard] = useState<any>([]);
+  const [shoppingCardCount, setShoppingCardCount] = useState<number | null>(0);
+
+  const getOrderItems = async () => {
+    const supabase = await createClient();
+    const {
+      data: shopping_cart,
+      error,
+      count,
+    } = await supabase.from("shopping_cart").select("*", { count: "exact" });
+    setShoppingCardCount(count);
+    setShoppingCard(shopping_cart);
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+    setIsUserLogin(user?.id);
+  };
+  console.log(shoppingCard);
+
+  useEffect(() => {
+    getOrderItems();
+  }, []);
+
   return (
-    <Drawer >
+    <Drawer>
       <DrawerTrigger>
         <Icon name="shopping-bag" />
       </DrawerTrigger>
-      <DrawerContent>
-        <DrawerHeader>
-          <DrawerTitle>Are you absolutely sure?</DrawerTitle>
-          <DrawerDescription>This action cannot be undone.</DrawerDescription>
-        </DrawerHeader>
-        <DrawerFooter>
-          <Button>Submit</Button>
-          <DrawerClose>
-            <Button variant="outline">Cancel</Button>
-          </DrawerClose>
-        </DrawerFooter>
-      </DrawerContent>
+      {isuserLogin?.length! > 0 && shoppingCard.length > 0 ? (
+        <DrawerContent>
+          <DrawerHeader>
+            <DrawerTitle>سبد خرید</DrawerTitle>
+            {shoppingCardCount === 0 && "سبد خرید شما خالی است"}
+            <DrawerDescription className="flex flex-col md:flex-row ">
+              {shoppingCard?.map((orderItem: any) => {
+                return (
+                  <div
+                    key={orderItem.id}
+                    className="flex flex-col gap-2 p-2 md:flex-row "
+                  >
+                    <CardItem cardInfo={orderItem} />
+                  </div>
+                );
+              })}
+            </DrawerDescription>
+          </DrawerHeader>
+          <DrawerFooter>
+            <Button>اتمام خرید و تسویه حساب </Button>
+            <DrawerClose>
+              <Button variant="link">ادامه خرید</Button>
+            </DrawerClose>
+          </DrawerFooter>
+        </DrawerContent>
+      ) : (
+        <DrawerContent>
+          <DrawerTitle>
+            <Link href={"/login"}></Link>
+          </DrawerTitle>
+        </DrawerContent>
+      )}
     </Drawer>
   );
 };
