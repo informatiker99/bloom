@@ -10,7 +10,7 @@ import {
 } from "./sheet";
 import Icon from "./icon";
 import Link from "next/link";
-
+import * as motion from "motion/react-client";
 const MobileSheetHeader = () => {
   const headerLinks = [
     {
@@ -35,31 +35,44 @@ const MobileSheetHeader = () => {
       [id]: !prev[id], // Toggle the menu's open state
     }));
   };
-  const renderMenu = (menuItems: any) => {
+
+  const renderMenu = (menuItems: any[]) => {
     return (
-      <>
-        {menuItems.map((linkItem: any) => {
-          if (linkItem.children && openMenus[linkItem.id]) {
-            return (
-              <ul>
-                <li>{renderMenu(linkItem.children)}</li>
-              </ul>
-            );
-          }
-          return (
-            <li
-              key={linkItem.id}
-              onClick={() => handleToggle(linkItem.id)}
-              className="cursor-pointer  py-2 flex justify-start w-full"
-            >
-              <Link href={linkItem.href}>{linkItem.label}</Link>
-            </li>
-          );
-        })}
-      </>
+      <motion.ul
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1, transition: { duration: 0.5 } }}
+        exit={{ opacity: 0 }}
+        className="w-full"
+      >
+        {menuItems.map((linkItem, index) => (
+          <motion.ul
+            className="py-3"
+            initial={{ x: -50, opacity: 0 }}
+            animate={{ x: 0, opacity: 1 }}
+            transition={{ delay: index * 0.1, duration: 0.2 }}
+            whileHover={{ scale: 1.05 }}
+            key={linkItem.id}
+            onClick={() => handleToggle(linkItem.id)}
+          >
+            <Link href={linkItem.href} className="flex items-center  ">
+              {linkItem.label}
+              {linkItem.children && (
+                <Icon
+                  name={
+                    openMenus[linkItem.id] ? "chevron-down" : "chevron-left"
+                  }
+                />
+              )}
+            </Link>
+
+            {linkItem.children && openMenus[linkItem.id] && (
+              <ul>{renderMenu(linkItem.children)}</ul>
+            )}
+          </motion.ul>
+        ))}
+      </motion.ul>
     );
   };
-
   return (
     <Sheet>
       <SheetTrigger className="md:hidden py-2">
@@ -67,10 +80,10 @@ const MobileSheetHeader = () => {
       </SheetTrigger>
       <SheetContent className="flex flex-col items-start">
         <SheetHeader>
-          <SheetDescription className="w-full flex flex-col items-start">
+          <SheetDescription className="w-full flex flex-col items-start pt-8">
             <nav className="text-right">
               <ul className="flex flex-col items-center">
-                {renderMenu(headerLinks)} {/* Render the headerLinks */}
+                {renderMenu(headerLinks)}
               </ul>
             </nav>
           </SheetDescription>

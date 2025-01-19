@@ -49,8 +49,9 @@ const ShoppingCard = () => {
       {isuserLogin?.length! > 0 && shoppingCard.length > 0 ? (
         <DrawerContent>
           <DrawerHeader>
-            <DrawerTitle className="text-center">سبد خرید</DrawerTitle>
-            {shoppingCardCount === 0 && "سبد خرید شما خالی است"}
+            <DrawerTitle className="text-center">
+              {shoppingCardCount ? 0 && "سبد خرید شما خالی است" : "سبد خرید"}
+            </DrawerTitle>
             <DrawerDescription className="flex flex-col md:flex-row ">
               {shoppingCard?.map((orderItem: any) => {
                 return (
