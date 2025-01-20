@@ -20,25 +20,57 @@ const ShoppingCard = () => {
   const [isuserLogin, setIsUserLogin] = useState<any>(null);
   const [shoppingCard, setShoppingCard] = useState<any>([]);
   const [shoppingCardCount, setShoppingCardCount] = useState<number | null>(0);
+  const [tableUserId, setTableUserId] = useState<any>();
+
+  // if (data.user?.id) {
+  //   const {
+  //     data: shopping_cart,
+  //     error,
+  //     count,
+  //   } = await supabase
+  //     .from("shopping_cart")
+  //     .select("*")
+  //     .eq("user_id", data.user?.id);
+  //   console.log(shopping_cart);
+  // }
+
+  const checkUserExists = async () => {
+    const supabase = await createClient();
+    const { data, error } = await supabase.auth.getUser();
+    if (data.user?.id) {
+      const { data: userId } = await supabase
+        .from("users")
+        .select("id")
+        .eq("auth_id", data.user?.id);
+      setUserId(userId);
+      console.log(userId);
+
+      setIsUserLogin(data.user?.id);
+      return data.user?.id;
+    } else {
+      return null;
+    }
+  };
 
   const getOrderItems = async () => {
     const supabase = await createClient();
-    const {
-      data: shopping_cart,
-      error,
-      count,
-    } = await supabase.from("shopping_cart").select("*", { count: "exact" });
-    setShoppingCardCount(count);
-    setShoppingCard(shopping_cart);
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
-    setIsUserLogin(user?.id);
-  };
-  console.log(shoppingCard);
+    const userId = await checkUserExists();
 
+    if (userId) {
+      const { data, error, count } = await supabase
+        .from("shopping_cart")
+        .select("*")
+        .eq("user_id", userId);
+      console.log(data);
+    }
+  };
+
+  const fetchData = async () => {
+    await checkUserExists();
+    await getOrderItems();
+  };
   useEffect(() => {
-    getOrderItems();
+    fetchData();
   }, []);
 
   return (

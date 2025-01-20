@@ -7,6 +7,7 @@ import ProfileDropdown from "@/components/profile/profileDropdown";
 import ShoppingCard from "@/components/ui/shoppingCard";
 import Icon from "@/components/ui/icon";
 const layout = ({ children }: { children: React.ReactNode }) => {
+  
   const dashboardLinks = [
     { label: "سفارشات من ", id: 1, href: "" },
     { label: "پیگیری سفارشات ", id: 1, href: "" },
@@ -14,6 +15,8 @@ const layout = ({ children }: { children: React.ReactNode }) => {
     { label: "اطلاعات فردی ", id: 3, href: "" },
     { label: "پشتیبانی", id: 4, href: "" },
   ];
+
+
   return (
     <div className="w-full flex flex-col items-center">
       <header className="w-full grid grid-cols-3 items-center justify-between p-3 relative ">
