@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
-import Header from "@/components/header/header";
+// import Header from "@/components/header/header";
 import { Toaster } from "@/components/ui/toaster";
 
 const geistSans = localFont({
@@ -32,7 +32,7 @@ export default function RootLayout({
       <body
         className={`${iranSans.className} ${geistMono.variable} antialiased `}
       >
-        <Header></Header>
+        
         <Toaster></Toaster>
         {children}
       </body>

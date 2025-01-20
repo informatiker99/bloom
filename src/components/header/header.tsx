@@ -12,10 +12,47 @@ import MobileSheetHeader from "../ui/mobileSheetHeader";
 
 const Header = () => {
   const headerLinks = [
-    { label: "فروشگاه", href: "/store", id: 1 },
-    { label: "پرفروش ترین ها", href: "/bestsellers", id: 2 },
-    { label: "مشترکین", href: "/subscribers", id: 3 },
-    { label: "درباره ما", href: "/aboutus", id: 4 },
+    { label: "فروشگاه", href: "/store", id: 1, icon: "coffee" },
+    { label: "پرفروش ترین ها", href: "/bestsellers", id: 2, icon: "" },
+    { label: "مشترکین", href: "/subscribers", id: 3, icon: "" },
+    { label: "درباره ما", href: "/aboutus", id: 4, icon: "" },
+  ];
+
+  const headerLinksInMobileSheet = [
+    {
+      label: "فروشگاه",
+      href: "",
+      id: 1,
+      children: [
+        {
+          label: "قهوه",
+          href: "",
+          id: 2,
+          children: [
+            {
+              label: "بر اساس برند",
+              href: "/coffee-brands",
+              id: 3,
+            },
+            {
+              label: "تک خاستگاه",
+              href: "/coffee-singleOrigin",
+              id: 4,
+            },
+          ],
+        },
+        { label: "ملزومات درم آوری", href: "/equipment", id: 5 },
+        { label: "فروش عمده و سازمانی", href: "/coffee", id: 6 },
+      ],
+    },
+    {
+      label: "پرفروش ترین ها",
+      href: "/bestsellers",
+      id: 7,
+      icon: "badge-percent",
+    },
+    { label: "مشترکین", href: "/subscribers", id: 8 },
+    { label: "درباره ما", href: "/aboutus", id: 9 },
   ];
 
   return (
@@ -23,7 +60,7 @@ const Header = () => {
       {/* Navigation Links */}
       <nav className=" flex items-center justify-between py-2 ">
         {/* <Icon name={"menu"} className="md:hidden" /> */}
-        <MobileSheetHeader />
+        <MobileSheetHeader linkCollection={headerLinksInMobileSheet} />
         <ul className="hidden md:flex">
           {headerLinks.map((linkItem) => (
             <li key={linkItem.id} className="cursor-pointer px-4">
@@ -35,7 +72,7 @@ const Header = () => {
       </nav>
       <div className=" w-full flex justify-center">
         <Link href="/">
-          <Image src={logo} alt="logo" className="w-7 h-7" />
+          <Image src={logo} alt="logo" className="size-7 md:size-9" />
         </Link>
       </div>
 

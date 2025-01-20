@@ -10,8 +10,10 @@ import { signOutAction } from "@/serverActions/actions";
 import Icon from "../ui/icon";
 import { createClient } from "@/utils/supabase/client";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 const ProfileDropdown = () => {
+  const router = useRouter();
   const [userState, setUserState] = useState<any>(null);
   const handleSignOut = async () => {
     await signOutAction();
@@ -39,12 +41,17 @@ const ProfileDropdown = () => {
           {userState?.email ? (
             <>
               <DropdownMenuItem>
-                <Link
-                  href={"/"}
+                <span
+                  onClick={() => router.push(`/customerDashboard`)}
                   className="flex items-center justify-between w-full"
                 >
-                  داشبورد <Icon name="circle-gauge"></Icon>
-                </Link>
+                  داشبورد <Icon name="layout-dashboard"></Icon>
+                </span>
+              </DropdownMenuItem>
+              <DropdownMenuItem
+                className="flex items-center justify-between w-full"
+              >
+                تنظیمات <Icon name="settings"></Icon>
               </DropdownMenuItem>
               <DropdownMenuItem
                 onClick={handleSignOut}

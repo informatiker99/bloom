@@ -11,39 +11,7 @@ import {
 import Icon from "./icon";
 import Link from "next/link";
 import * as motion from "motion/react-client";
-const MobileSheetHeader = () => {
-  const headerLinks = [
-    {
-      label: "فروشگاه",
-      href: "",
-      id: 1,
-      children: [
-        {
-          label: "قهوه",
-          href: "",
-          id: 2,
-          children: [
-            {
-              label: "بر اساس برند",
-              href: "/coffee-brands",
-              id: 3,
-            },
-            {
-              label: "تک خاستگاه",
-              href: "/coffee-singleOrigin",
-              id: 4,
-            },
-          ],
-        },
-        { label: "ملزومات درم آوری", href: "/equipment", id: 5 },
-        { label: "فروش عمده و سازمانی", href: "/coffee", id: 6 },
-      ],
-    },
-    { label: "پرفروش ترین ها", href: "/bestsellers", id: 7 },
-    { label: "مشترکین", href: "/subscribers", id: 8 },
-    { label: "درباره ما", href: "/aboutus", id: 9 },
-  ];
-
+const MobileSheetHeader = ({ linkCollection }: { linkCollection: any }) => {
   const [openMenus, setOpenMenus] = useState<{ [key: number]: boolean }>({});
 
   const handleToggle = (id: number) => {
@@ -70,10 +38,7 @@ const MobileSheetHeader = () => {
             key={linkItem.id}
             // onClick={() => handleToggle(linkItem.id)}
           >
-            <div
-              onClick={() => handleToggle(linkItem.id)}
-              className="flex items-center"
-            >
+            <div onClick={() => handleToggle(linkItem.id)} className="flex">
               <Link href={linkItem.href} className="flex items-center">
                 {linkItem.label}
                 {linkItem.children && (
@@ -104,7 +69,7 @@ const MobileSheetHeader = () => {
           <SheetDescription className="w-full flex flex-col items-start pt-8">
             <nav className="text-right">
               <ul className="flex flex-col items-center">
-                {renderMenu(headerLinks)}
+                {renderMenu(linkCollection)}
               </ul>
             </nav>
           </SheetDescription>
