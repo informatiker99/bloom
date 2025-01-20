@@ -23,18 +23,19 @@ const ShoppingCard = () => {
 
   const getOrderItems = async () => {
     const supabase = await createClient();
-    const { data, error, count } = await supabase
-      .from("shopping_cart")
-      .select("*", { count: "exact" });
+    const {
+      data: shopping_cart,
+      error,
+      count,
+    } = await supabase.from("shopping_cart").select("*", { count: "exact" });
     setShoppingCardCount(count);
-    console.log(data);
-
-    // setShoppingCard(shopping_cart);
+    setShoppingCard(shopping_cart);
     const {
       data: { user },
     } = await supabase.auth.getUser();
     setIsUserLogin(user?.id);
   };
+  console.log(shoppingCard);
 
   useEffect(() => {
     getOrderItems();

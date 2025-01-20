@@ -18,21 +18,38 @@ const MobileSheetHeader = () => {
       href: "",
       id: 1,
       children: [
-        { label: "قهوه", href: "/coffee", id: 1 },
-        { label: "ملزومات درم آوری", href: "/equipment", id: 2 },
-        { label: "فروش عمده و سازمانی", href: "/coffee", id: 3 },
+        {
+          label: "قهوه",
+          href: "",
+          id: 2,
+          children: [
+            {
+              label: "بر اساس برند",
+              href: "/coffee-brands",
+              id: 3,
+            },
+            {
+              label: "تک خاستگاه",
+              href: "/coffee-singleOrigin",
+              id: 4,
+            },
+          ],
+        },
+        { label: "ملزومات درم آوری", href: "/equipment", id: 5 },
+        { label: "فروش عمده و سازمانی", href: "/coffee", id: 6 },
       ],
     },
-    { label: "پرفروش ترین ها", href: "/bestsellers", id: 2 },
-    { label: "مشترکین", href: "/subscribers", id: 3 },
-    { label: "درباره ما", href: "/aboutus", id: 4 },
+    { label: "پرفروش ترین ها", href: "/bestsellers", id: 7 },
+    { label: "مشترکین", href: "/subscribers", id: 8 },
+    { label: "درباره ما", href: "/aboutus", id: 9 },
   ];
 
   const [openMenus, setOpenMenus] = useState<{ [key: number]: boolean }>({});
+
   const handleToggle = (id: number) => {
     setOpenMenus((prev) => ({
       ...prev,
-      [id]: !prev[id], // Toggle the menu's open state
+      [id]: !prev[id], // Toggle the current menu based on its ID
     }));
   };
 
@@ -50,20 +67,24 @@ const MobileSheetHeader = () => {
             initial={{ x: -50, opacity: 0 }}
             animate={{ x: 0, opacity: 1 }}
             transition={{ delay: index * 0.1, duration: 0.2 }}
-           
             key={linkItem.id}
-            onClick={() => handleToggle(linkItem.id)}
+            // onClick={() => handleToggle(linkItem.id)}
           >
-            <Link href={linkItem.href} className="flex items-center  ">
-              {linkItem.label}
-              {linkItem.children && (
-                <Icon
-                  name={
-                    openMenus[linkItem.id] ? "chevron-down" : "chevron-left"
-                  }
-                />
-              )}
-            </Link>
+            <div
+              onClick={() => handleToggle(linkItem.id)}
+              className="flex items-center"
+            >
+              <Link href={linkItem.href} className="flex items-center">
+                {linkItem.label}
+                {linkItem.children && (
+                  <Icon
+                    name={
+                      openMenus[linkItem.id] ? "chevron-down" : "chevron-left"
+                    }
+                  />
+                )}
+              </Link>
+            </div>
 
             {linkItem.children && openMenus[linkItem.id] && (
               <ul>{renderMenu(linkItem.children)}</ul>
