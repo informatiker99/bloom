@@ -19,9 +19,9 @@ const Header = () => {
   ];
 
   return (
-    <header className="w-full flex items-center justify-between p-3 relative ">
+    <header className="w-full grid grid-cols-3 items-center justify-between p-3 relative ">
       {/* Navigation Links */}
-      <nav className="w-1/2 flex items-center justify-between py-2">
+      <nav className=" flex items-center justify-between py-2 ">
         {/* <Icon name={"menu"} className="md:hidden" /> */}
         <MobileSheetHeader />
         <ul className="hidden md:flex">
@@ -32,22 +32,22 @@ const Header = () => {
           ))}
         </ul>
         {/* Logo */}
-        <div>
-          <Link href="/">
-            <Image src={logo} alt="logo" className="w-7 h-7" />
-          </Link>
-        </div>
       </nav>
+      <div className=" w-full flex justify-center">
+        <Link href="/">
+          <Image src={logo} alt="logo" className="w-7 h-7" />
+        </Link>
+      </div>
 
-      <div className="flex w-2/3 md:w-1/2 py-2" dir="ltr">
-        <div className="flex w-1/2 justify-evenly gap-2 md:gap-0">
+      <div className="flex gap-3 py-2 " dir="ltr">
+        <div className="flex  justify-evenly gap-2  w-2/4">
           <div aria-label="ProfileDropdown">
             <ProfileDropdown />
           </div>
           <div aria-label="ShoppingCard">
             <ShoppingCard></ShoppingCard>
           </div>
-          <div aria-label="Search">
+          <div aria-label="Search " className="relative">
             <Icon name="search" className="cursor-pointer" hover />
           </div>
         </div>

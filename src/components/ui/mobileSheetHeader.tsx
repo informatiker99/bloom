@@ -50,7 +50,7 @@ const MobileSheetHeader = () => {
             initial={{ x: -50, opacity: 0 }}
             animate={{ x: 0, opacity: 1 }}
             transition={{ delay: index * 0.1, duration: 0.2 }}
-            whileHover={{ scale: 1.05 }}
+           
             key={linkItem.id}
             onClick={() => handleToggle(linkItem.id)}
           >

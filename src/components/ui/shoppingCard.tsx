@@ -23,19 +23,18 @@ const ShoppingCard = () => {
 
   const getOrderItems = async () => {
     const supabase = await createClient();
-    const {
-      data: shopping_cart,
-      error,
-      count,
-    } = await supabase.from("shopping_cart").select("*", { count: "exact" });
+    const { data, error, count } = await supabase
+      .from("shopping_cart")
+      .select("*", { count: "exact" });
     setShoppingCardCount(count);
-    setShoppingCard(shopping_cart);
+    console.log(data);
+
+    // setShoppingCard(shopping_cart);
     const {
       data: { user },
     } = await supabase.auth.getUser();
     setIsUserLogin(user?.id);
   };
-  console.log(shoppingCard);
 
   useEffect(() => {
     getOrderItems();
@@ -47,26 +46,28 @@ const ShoppingCard = () => {
         <Icon name="shopping-bag" />
       </DrawerTrigger>
       {isuserLogin?.length! > 0 && shoppingCard.length > 0 ? (
-        <DrawerContent>
+        <DrawerContent className="h-2/3 flex flex-col">
           <DrawerHeader>
             <DrawerTitle className="text-center">
-              {shoppingCardCount ? 0 && "سبد خرید شما خالی است" : "سبد خرید"}
+              {shoppingCardCount == 0 ? "سبد خرید شما خالی است" : "سبد خرید"}
             </DrawerTitle>
-            <DrawerDescription className="flex flex-col md:flex-row ">
-              {shoppingCard?.map((orderItem: any) => {
-                return (
+          </DrawerHeader>
+          <DrawerDescription
+            className="flex-1 overflow-y-auto px-4 py-2 flex md:flex-row md:flex-initial" // Enables scrolling
+          >
+            {shoppingCard.length > 0
+              ? shoppingCard?.map((orderItem: any) => (
                   <div
                     key={orderItem.id}
-                    className="flex flex-col gap-2 p-2 md:flex-row "
+                    className="flex flex-col gap-2 p-2 md:flex-row"
                   >
                     <CardItem cardInfo={orderItem} />
                   </div>
-                );
-              })}
-            </DrawerDescription>
-          </DrawerHeader>
-          <DrawerFooter>
-            <Button>اتمام خرید و تسویه حساب </Button>
+                ))
+              : "سبد خرید شما خالی است"}
+          </DrawerDescription>
+          <DrawerFooter className="p-4 border-t border-gray-200">
+            <Button>اتمام خرید و تسویه حساب</Button>
             <DrawerClose>
               <Button variant="link">ادامه خرید</Button>
             </DrawerClose>
