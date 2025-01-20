@@ -11,28 +11,13 @@ import {
 import Icon from "./icon";
 import Link from "next/link";
 import * as motion from "motion/react-client";
-const MobileSheetHeader = () => {
-  const headerLinks = [
-    {
-      label: "فروشگاه",
-      href: "",
-      id: 1,
-      children: [
-        { label: "قهوه", href: "/coffee", id: 1 },
-        { label: "ملزومات درم آوری", href: "/equipment", id: 2 },
-        { label: "فروش عمده و سازمانی", href: "/coffee", id: 3 },
-      ],
-    },
-    { label: "پرفروش ترین ها", href: "/bestsellers", id: 2 },
-    { label: "مشترکین", href: "/subscribers", id: 3 },
-    { label: "درباره ما", href: "/aboutus", id: 4 },
-  ];
-
+const MobileSheetHeader = ({ linkCollection }: { linkCollection: any }) => {
   const [openMenus, setOpenMenus] = useState<{ [key: number]: boolean }>({});
+
   const handleToggle = (id: number) => {
     setOpenMenus((prev) => ({
       ...prev,
-      [id]: !prev[id], // Toggle the menu's open state
+      [id]: !prev[id], // Toggle the current menu based on its ID
     }));
   };
 
@@ -50,20 +35,21 @@ const MobileSheetHeader = () => {
             initial={{ x: -50, opacity: 0 }}
             animate={{ x: 0, opacity: 1 }}
             transition={{ delay: index * 0.1, duration: 0.2 }}
-            whileHover={{ scale: 1.05 }}
             key={linkItem.id}
-            onClick={() => handleToggle(linkItem.id)}
+            // onClick={() => handleToggle(linkItem.id)}
           >
-            <Link href={linkItem.href} className="flex items-center  ">
-              {linkItem.label}
-              {linkItem.children && (
-                <Icon
-                  name={
-                    openMenus[linkItem.id] ? "chevron-down" : "chevron-left"
-                  }
-                />
-              )}
-            </Link>
+            <div onClick={() => handleToggle(linkItem.id)} className="flex">
+              <Link href={linkItem.href} className="flex items-center">
+                {linkItem.label}
+                {linkItem.children && (
+                  <Icon
+                    name={
+                      openMenus[linkItem.id] ? "chevron-down" : "chevron-left"
+                    }
+                  />
+                )}
+              </Link>
+            </div>
 
             {linkItem.children && openMenus[linkItem.id] && (
               <ul>{renderMenu(linkItem.children)}</ul>
@@ -83,7 +69,7 @@ const MobileSheetHeader = () => {
           <SheetDescription className="w-full flex flex-col items-start pt-8">
             <nav className="text-right">
               <ul className="flex flex-col items-center">
-                {renderMenu(headerLinks)}
+                {renderMenu(linkCollection)}
               </ul>
             </nav>
           </SheetDescription>
