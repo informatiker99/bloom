@@ -15,8 +15,10 @@ import Icon from "./icon";
 import { createClient } from "@/utils/supabase/client";
 import Link from "next/link";
 import CardItem from "./cardItem";
+import { useRouter } from "next/navigation";
 
 const ShoppingCard = () => {
+  const router = useRouter();
   const [isUserLoggedIn, setIsUserLoggedIn] = useState<boolean | null>(null);
   const [shoppingCart, setShoppingCart] = useState<any[]>([]);
   const [shoppingCartCount, setShoppingCartCount] = useState<number>(0);
@@ -102,7 +104,12 @@ const ShoppingCard = () => {
 
           <DrawerFooter className="p-4 flex flex-col items-center border-t border-gray-200">
             {/* <div className="flex "> */}
-              <Button className="w-full ">اتمام خرید و تسویه حساب</Button>
+            <Button
+              className="w-full "
+              onClick={() => router.push("/customerDashboard/basket")}
+            >
+              اتمام خرید و تسویه حساب
+            </Button>
             {/* </div> */}
             <DrawerClose>
               <span className="hover:underline text-sm">ادامه خرید</span>

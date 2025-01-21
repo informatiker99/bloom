@@ -5,6 +5,7 @@ import { Button } from "./button";
 import Icon from "./icon";
 import { createClient } from "@/utils/supabase/client";
 import { useToast } from "@/hooks/use-toast";
+import Loader from "./loader";
 
 const CardItem = ({ cardInfo }: any) => {
   const { toast } = useToast();
@@ -46,13 +47,17 @@ const CardItem = ({ cardInfo }: any) => {
   return (
     <div className="flex flex-col items-center border gap-2 rounded-lg p-1 justify-center ">
       <div className="flex flex-col gap-2">
-        <Image
-          src={productImage ? productImage : ""}
-          alt="image"
-          width={200}
-          height={200}
-          className="w-full rounded-lg"
-        ></Image>
+        {productImage ? (
+          <Image
+            src={productImage}
+            alt="image"
+            width={200}
+            height={200}
+            className="w-full rounded-lg"
+          ></Image>
+        ) : (
+          <Loader />
+        )}
         {/* <div className="w-full">{cardInfo.}</div> */}
         <div className="flex w-full justify-evenly gap-2">
           <div className="flex gap-3 items-center ">
