@@ -5,7 +5,7 @@ const nextConfig = {
         {
           protocol: "https",
           hostname: "vlsikinvbuqhvoewajfi.supabase.co", 
-          pathname: "/storage/v1/object/public/procuts_images/**", 
+          pathname: "/storage/v1/object/public/**", 
         },
       ],
     },

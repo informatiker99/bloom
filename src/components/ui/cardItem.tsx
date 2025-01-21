@@ -1,12 +1,14 @@
+"use client";
 import Image from "next/image";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Button } from "./button";
 import Icon from "./icon";
 import { createClient } from "@/utils/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 
 const CardItem = ({ cardInfo }: any) => {
-  console.log(cardInfo.id);
+  const { toast } = useToast();
+  const [productImage, setProductImage] = useState<string>("");
 
   const handleDeleteItem = async () => {
     const supabase = await createClient();
@@ -20,20 +22,38 @@ const CardItem = ({ cardInfo }: any) => {
         description: "",
       });
     }
-    console.log(status);
   };
-  const { toast } = useToast();
+
+  const getProductImage = async () => {
+    const supabase = await createClient();
+    const { data } = await supabase
+      .from("products")
+      .select("image_url")
+      .eq("id", cardInfo.product_id);
+    if (data && data.length > 0) {
+      setProductImage(data[0].image_url);
+    }
+  };
+
+  useEffect(() => {
+    const fetchData = async () => {
+      await getProductImage();
+    };
+
+    fetchData();
+  }, []);
+
   return (
-    <div className="flex flex-col items-center border gap-2 rounded-lg p-1 justify-center">
+    <div className="flex flex-col items-center border gap-2 rounded-lg p-1 justify-center ">
       <div className="flex flex-col gap-2">
         <Image
-          src={cardInfo?.image_url ? cardInfo?.image_url : ""}
+          src={productImage ? productImage : ""}
           alt="image"
           width={200}
           height={200}
           className="w-full rounded-lg"
         ></Image>
-        <div className="w-full">{/* {cardInfo.} */}</div>
+        {/* <div className="w-full">{cardInfo.}</div> */}
         <div className="flex w-full justify-evenly gap-2">
           <div className="flex gap-3 items-center ">
             <Button variant={"secondary"}>+</Button>

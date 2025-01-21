@@ -56,12 +56,12 @@ const MenuGenerator = () => {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1, transition: { duration: 0.5 } }}
         exit={{ opacity: 0 }}
-        className="w-full flex items-center"
+        className="w-full flex items-center "
       >
         {menuItems.map((linkItem, index) => {
           return (
             <motion.ul
-              className="py-3"
+              className="py-3 "
               initial={{ x: -50, opacity: 0 }}
               animate={{ x: 0, opacity: 1 }}
               transition={{ delay: index * 0.1, duration: 0.2 }}
@@ -70,7 +70,7 @@ const MenuGenerator = () => {
               <div
                 key={index}
                 onClick={() => handleToggle(linkItem.id)}
-                className="flex py-1 px-2 bg-red-400 "
+                className="flex py-1 px-2  "
               >
                 <Link href={linkItem.href} className="flex items-center">
                   {linkItem.label}

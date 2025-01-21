@@ -62,14 +62,14 @@ const Header = () => {
       <nav className=" flex items-center justify-between py-2 ">
         {/* <Icon name={"menu"} className="md:hidden" /> */}
         <MobileSheetHeader linkCollection={headerLinksInMobileSheet} />
-        {/* <ul className="hidden md:flex">
+        <ul className="hidden md:flex">
           {headerLinks.map((linkItem) => (
             <li key={linkItem.id} className="cursor-pointer px-4">
               <Link href={linkItem.href}>{linkItem.label}</Link>
             </li>
           ))}
-        </ul> */}
-        <MenuGenerator></MenuGenerator>
+        </ul>
+        {/* <MenuGenerator></MenuGenerator> */}
         {/* Logo */}
       </nav>
       <div className=" w-full flex justify-center">
