@@ -6,6 +6,7 @@ import Icon from "./icon";
 import { createClient } from "@/utils/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import Loader from "./loader";
+import { getUserId } from "@/lib/utils";
 
 const CardItem = ({ cardInfo }: any) => {
   const { toast } = useToast();
@@ -50,32 +51,33 @@ const CardItem = ({ cardInfo }: any) => {
     try {
       setLoading((prev) => ({ ...prev, inc: true }));
       //Get the authenticated user
-      const { data: authData, error: authError } =
-        await supabase.auth.getUser();
-      if (authError || !authData?.user) {
-        console.error("Error fetching authenticated user:", authError?.message);
-        return;
-      }
+      // const { data: authData, error: authError } =
+      //   await supabase.auth.getUser();
+      // if (authError || !authData?.user) {
+      //   console.error("Error fetching authenticated user:", authError?.message);
+      //   return;
+      // }
 
-      const authId = authData.user.id;
+      // const authId = authData.user.id;
 
-      // Step 2: Fetch user ID from the "users" table
-      const { data: userData, error: userError } = await supabase
-        .from("users")
-        .select("id")
-        .eq("auth_id", authId)
-        .limit(1) // Ensure no multi-row errors
-        .single(); // Safe because we use limit(1)
+      // // Step 2: Fetch user ID from the "users" table
+      // const { data: userData, error: userError } = await supabase
+      //   .from("users")
+      //   .select("id")
+      //   .eq("auth_id", authId)
+      //   .limit(1) // Ensure no multi-row errors
+      //   .single(); // Safe because we use limit(1)
 
-      if (userError || !userData) {
-        console.error(
-          "Error fetching user from users table:",
-          userError?.message
-        );
-        return;
-      }
+      // if (userError || !userData) {
+      //   console.error(
+      //     "Error fetching user from users table:",
+      //     userError?.message
+      //   );
+      //   return;
+      // }
 
-      const userId = userData.id;
+      // const userId = userData.id;
+      const userId = await getUserId();
 
       // Step 3: Check if the user already has an item in the shopping cart
       const { data: cartItem, error: cartError } = await supabase
@@ -104,20 +106,63 @@ const CardItem = ({ cardInfo }: any) => {
         }
 
         console.log("Item quantity incremented successfully.");
+      } else {
+        // Step 5: Insert new item if not in the shopping cart
+        const { error: insertError } = await supabase
+          .from("shopping_cart")
+          .insert([{ user_id: userId, quantity: 1 }]);
+
+        if (insertError) {
+          console.error("Error adding new item:", insertError.message);
+          return;
+        }
       }
-      // else {
-      //   // Step 5: Insert new item if not in the shopping cart
-      //   const { error: insertError } = await supabase
-      //     .from("shopping_cart")
-      //     .insert([{ user_id: userId, quantity: 1 }]);
+    } catch (error) {
+      console.error("Unexpected error:", error);
+    }
+  };
 
-      //   if (insertError) {
-      //     console.error("Error adding new item:", insertError.message);
-      //     return;
-      //   }
+  const handleDecrement = async () => {
+    const supabase = await createClient();
+    try {
+      const userId = await getUserId();
+      setLoading((prev) => ({ ...prev, dec: true }));
+      console.log(userId?.id);
 
-      //   console.log("New item added to shopping cart successfully.");
-      // }
+      const { data: cartItem, error: cartError } = await supabase
+        .from("shopping_cart")
+        .select("id, quantity")
+        .eq("user_id", userId?.id)
+        .limit(1) // Ensure no multi-row errors
+        .single(); // Safe because we use limit(1)
+
+      if (cartError && cartError.details !== "No rows found") {
+        console.error("Error checking shopping cart:", cartError?.message);
+        return;
+      }
+
+      if (cartItem) {
+        // Step 4: Decrement quantity if item exists . at least one item
+        const { id, quantity } = cartItem;
+        if (quantity > 1) {
+          const { error: updateError } = await supabase
+            .from("shopping_cart")
+            .update({ quantity: quantity - 1 })
+            .eq("id", id);
+          setLoading((prev) => ({ ...prev, dec: false }));
+        } else {
+          const { error: deleteError } = await supabase
+            .from("shopping_cart")
+            .delete()
+            .eq("id", id);
+          setLoading((prev) => ({ ...prev, dec: false }));
+
+          if (deleteError) {
+            console.error("Error deleting item:", deleteError);
+            setLoading((prev) => ({ ...prev, dec: false }));
+          }
+        }
+      }
     } catch (error) {
       console.error("Unexpected error:", error);
     }
@@ -157,7 +202,11 @@ const CardItem = ({ cardInfo }: any) => {
             </Button>
             <p>مقدار</p>
             <p>{cardInfo.quantity}</p>
-            <Button variant={"ghost"} className="border text-black rounded-md">
+            <Button
+              variant={"ghost"}
+              className="border text-black rounded-md"
+              onClick={handleDecrement}
+            >
               <Icon name="minus" />
             </Button>
           </div>

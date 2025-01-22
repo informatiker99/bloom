@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 // import Header from "@/components/header/header";
 import { Toaster } from "@/components/ui/toaster";
+import Footer from "@/components/sections/footer";
 
 const geistSans = localFont({
   src: "./fonts/GeistVF.woff",
@@ -32,9 +33,9 @@ export default function RootLayout({
       <body
         className={`${iranSans.className} ${geistMono.variable} antialiased `}
       >
-        
         <Toaster></Toaster>
-        {children}
+        <main>{children}</main>
+        <Footer></Footer>
       </body>
     </html>
   );
