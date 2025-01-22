@@ -16,6 +16,7 @@ import { createClient } from "@/utils/supabase/client";
 import Link from "next/link";
 import CardItem from "./cardItem";
 import { useRouter } from "next/navigation";
+import Badge from "./badge";
 
 const ShoppingCard = () => {
   const router = useRouter();
@@ -55,7 +56,7 @@ const ShoppingCard = () => {
     const supabase = await createClient();
     const { data, error, count } = await supabase
       .from("shopping_cart")
-      .select("*")
+      .select("*", { count: "exact", head: true })
       .eq("user_id", userId);
 
     if (error) {
@@ -64,7 +65,7 @@ const ShoppingCard = () => {
     }
 
     setShoppingCart(data || []);
-    setShoppingCartCount(count || 0);
+    setShoppingCartCount(count as number);
   };
 
   const fetchData = async () => {
@@ -80,12 +81,14 @@ const ShoppingCard = () => {
 
   useEffect(() => {
     fetchData();
+    console.log(shoppingCartCount);
   }, []);
 
   return (
     <Drawer>
-      <DrawerTrigger>
+      <DrawerTrigger className="relative">
         <Icon name="shopping-bag" />
+        <Badge content={shoppingCartCount} className="bottom-3 left-4 " />
       </DrawerTrigger>
 
       {isUserLoggedIn && shoppingCart.length > 0 ? (

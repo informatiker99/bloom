@@ -10,14 +10,15 @@ const Hero = () => {
   return (
     <div className="relative aspect-video  w-full h-full md:h-2/3  overflow-hidden">
       {/* <Image src={hero} alt="hero" width={1000} height={500}></Image> */}
-      <video
+      {/* <video
         src="background-video.mp4"
         className="absolute top-0 left-0 right-0 h-full object-cover  filter  brightness-75"
         autoPlay
         loop
         muted
         playsInline
-      ></video>
+      ></video> */}
+      This is hero section
       
     </div>
   );

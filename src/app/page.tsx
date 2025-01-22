@@ -11,8 +11,8 @@ const page = () => {
       <div>
         <Header></Header>
         <Hero></Hero>
-        <div className="w-full flex py-6 px-8 font-bold">
-          <Heading className="text-xl">پر فروش ترین ها</Heading>
+        <div className="w-full flex md:py-6 md:px-8 py-3 px-4 font-bold">
+          <Heading className="md:text-xl">پر فروش ترین ها</Heading>
         </div>
         <CardList></CardList>
       </div>
