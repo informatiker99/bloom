@@ -32,28 +32,35 @@ const Header = () => {
           children: [
             {
               label: "بر اساس برند",
-              href: "/coffee-brands",
+              href: "/products/brands",
               id: 3,
             },
             {
               label: "تک خاستگاه",
-              href: "/coffee-singleOrigin",
+              href: "/products/single-origin",
               id: 4,
+            },
+            {
+              label: "ترکیبی",
+              href: "/products/blends",
+              id: 5,
             },
           ],
         },
-        { label: "ملزومات درم آوری", href: "/equipment", id: 5 },
-        { label: "فروش عمده و سازمانی", href: "/coffee", id: 6 },
+        { label: "دستگاه های صنعتی و خانگی", href: "/products/coffee-machines", id: 6 },
+
+        { label: "ملزومات درم آوری", href: "/products/brewing-tools", id: 7 },
+        { label: "فروش عمده و سازمانی", href: "/products/wholesale", id: 8 },
       ],
     },
     {
       label: "پرفروش ترین ها",
-      href: "/bestsellers",
-      id: 7,
-      icon: "badge-percent",
+      href: "/products/bestsellers",
+      id: 9,
+      icon: "",
     },
-    { label: "مشترکین", href: "/subscribers", id: 8 },
-    { label: "درباره ما", href: "/aboutus", id: 9 },
+    { label: "مشترکین", href: "/subscribers", id: 10 },
+    { label: "درباره ما", href: "/aboutus", id: 11 },
   ];
 
   return (
