@@ -1,8 +1,8 @@
 import Header from "@/components/header/header";
 import CardList from "@/components/sections/cardList";
 import Heading from "@/components/typography/heading";
+import { Button } from "@/components/ui/button";
 import Hero from "@/components/ui/hero";
-import Loader from "@/components/ui/loader";
 import React from "react";
 
 const page = () => {
@@ -15,6 +15,11 @@ const page = () => {
           <Heading className="md:text-xl">پر فروش ترین ها</Heading>
         </div>
         <CardList></CardList>
+        <div className="w-full flex justify-center p-4 ">
+          <Button variant={"ghost"} className="border ">
+            مشاهده بیشتر
+          </Button>
+        </div>
       </div>
     </div>
   );

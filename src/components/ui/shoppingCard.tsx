@@ -23,7 +23,8 @@ const ShoppingCard = () => {
   const [isUserLoggedIn, setIsUserLoggedIn] = useState<boolean | null>(null);
   const [shoppingCart, setShoppingCart] = useState<any[]>([]);
   const [shoppingCartCount, setShoppingCartCount] = useState<number>(0);
-  const [userId, setUserId] = useState("");
+  const [userId, setUserId] = useState<string>("");
+  const [loading, setLoading] = useState(true);
 
   const fetchUserId = async (): Promise<string | null> => {
     const supabase = await createClient();
@@ -40,7 +41,7 @@ const ShoppingCard = () => {
         .select("id")
         .eq("auth_id", data.user.id)
         .single();
-      setUserId(data.user?.id);
+
       if (userIdError) {
         console.error("Error fetching user ID:", userIdError);
         return null;
@@ -56,7 +57,7 @@ const ShoppingCard = () => {
     const supabase = await createClient();
     const { data, error, count } = await supabase
       .from("shopping_cart")
-      .select("*", { count: "exact", head: true })
+      .select("*", { count: "exact" })
       .eq("user_id", userId);
 
     if (error) {
@@ -65,24 +66,30 @@ const ShoppingCard = () => {
     }
 
     setShoppingCart(data || []);
-    setShoppingCartCount(count as number);
+    setShoppingCartCount(count || 0);
   };
 
   const fetchData = async () => {
+    setLoading(true);
     const userId = await fetchUserId();
 
     if (userId) {
+      setUserId(userId);
       setIsUserLoggedIn(true);
       await fetchShoppingCart(userId);
     } else {
       setIsUserLoggedIn(false);
     }
+    setLoading(false);
   };
 
   useEffect(() => {
     fetchData();
-    console.log(shoppingCartCount);
   }, []);
+
+  if (loading) {
+    return <p>در حال بارگذاری...</p>;
+  }
 
   return (
     <Drawer>
@@ -94,36 +101,43 @@ const ShoppingCard = () => {
       {isUserLoggedIn && shoppingCart.length > 0 ? (
         <DrawerContent className="h-2/3 flex flex-col">
           <DrawerHeader>
-            <DrawerTitle className="text-center">
-              {shoppingCart.length == 0 ? "سبد خرید شما خالی است" : "سبد خرید"}
-            </DrawerTitle>
+            <DrawerTitle className="text-center">سبد خرید</DrawerTitle>
           </DrawerHeader>
 
           <DrawerDescription className="flex-1 overflow-y-auto px-4 py-2 flex flex-col md:flex-row gap-4">
-            {shoppingCart.map((item) => (
-              <CardItem key={item.id} cardInfo={item} userId={userId} />
+            {shoppingCart.map((item, index) => (
+              <CardItem
+                key={`${item.id}-${index}`}
+                cardInfo={item}
+                userId={userId}
+              />
             ))}
           </DrawerDescription>
 
           <DrawerFooter className="p-4 flex flex-col items-center border-t border-gray-200">
-            {/* <div className="flex "> */}
             <Button
-              className="w-full "
+              className="w-full"
               onClick={() => router.push("/customerDashboard/basket")}
             >
               اتمام خرید و تسویه حساب
             </Button>
-            {/* </div> */}
             <DrawerClose>
               <span className="hover:underline text-sm">ادامه خرید</span>
             </DrawerClose>
           </DrawerFooter>
         </DrawerContent>
       ) : (
-        <DrawerContent className="h-1/3 flex flex-col">
-          <DrawerTitle className="text-center">
-            <Link href="/login">ورود به حساب کاربری</Link>
-          </DrawerTitle>
+        <DrawerContent className="h-1/2 flex flex-col">
+          <DrawerHeader>
+            <DrawerTitle className="text-center">
+              سبد خرید شما خالی است
+            </DrawerTitle>
+          </DrawerHeader>
+          <DrawerFooter className="p-4 flex flex-col items-center">
+            <DrawerClose>
+              <span className="hover:underline text-sm">ادامه خرید</span>
+            </DrawerClose>
+          </DrawerFooter>
         </DrawerContent>
       )}
     </Drawer>
