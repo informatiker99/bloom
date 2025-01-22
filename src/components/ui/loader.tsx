@@ -1,11 +1,23 @@
 import { cn } from "@/utils/cn";
-
-const Loader = ({ className }: { className?: string }) => {
+type LoaderProps = {
+  size?: "sm" | "md" | "lg";
+  className?: string;
+};
+const Loader = ({ className, size = "sm" }: LoaderProps) => {
+  const loaderSize =
+    size === "sm"
+      ? "size-6"
+      : size === "md"
+      ? "size-8"
+      : size === "lg"
+      ? "size-14"
+      : "";
   return (
     <div
       className={cn(
+        loaderSize,
         className,
-        "w-8 h-8 sm:w-12 sm:h-12 lg:w-16 lg:h-16 border-4 border-blue-500 border-t-transparent rounded-full animate-spin"
+        "border-4 border-blue-500 border-t-transparent rounded-full animate-spin "
       )}
     ></div>
   );

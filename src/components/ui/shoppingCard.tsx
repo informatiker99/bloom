@@ -17,6 +17,7 @@ import Link from "next/link";
 import CardItem from "./cardItem";
 import { useRouter } from "next/navigation";
 import Badge from "./badge";
+import Loader from "./loader";
 
 const ShoppingCard = () => {
   const router = useRouter();
@@ -88,7 +89,7 @@ const ShoppingCard = () => {
   }, []);
 
   if (loading) {
-    return <p>در حال بارگذاری...</p>;
+    return <Loader size="sm"/>;
   }
 
   return (
@@ -99,12 +100,12 @@ const ShoppingCard = () => {
       </DrawerTrigger>
 
       {isUserLoggedIn && shoppingCart.length > 0 ? (
-        <DrawerContent className="h-2/3 flex flex-col">
+        <DrawerContent className="min-h-1/3 flex flex-col">
           <DrawerHeader>
             <DrawerTitle className="text-center">سبد خرید</DrawerTitle>
           </DrawerHeader>
 
-          <DrawerDescription className="flex-1 overflow-y-auto px-4 py-2 flex flex-col md:flex-row gap-4">
+          <DrawerDescription className=" overflow-y-auto px-4 py-2 flex flex-col md:flex-row gap-4">
             {shoppingCart.map((item, index) => (
               <CardItem
                 key={`${item.id}-${index}`}
@@ -115,8 +116,8 @@ const ShoppingCard = () => {
           </DrawerDescription>
 
           <DrawerFooter className="p-4 flex flex-col items-center border-t border-gray-200">
-            <Button
-              className="w-full"
+            <Button 
+              className="md:w-1/2 w-full"
               onClick={() => router.push("/customerDashboard/basket")}
             >
               اتمام خرید و تسویه حساب

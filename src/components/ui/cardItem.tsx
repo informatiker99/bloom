@@ -10,16 +10,24 @@ import Loader from "./loader";
 const CardItem = ({ cardInfo }: any) => {
   const { toast } = useToast();
   const [productImage, setProductImage] = useState<string>("");
+  const [{ inc, dec, del }, setLoading] = useState({
+    inc: false,
+    dec: false,
+    del: false,
+  });
 
   const handleDeleteItem = async () => {
+    setLoading((prev) => ({ ...prev, del: true }));
     const supabase = await createClient();
-    const { error, data, status } = await supabase
-      .from("shopping_cart")
-      .delete()
-      .eq("id", cardInfo.id);
-    if (status == 214) {
+    try {
+      const { error, data, status } = await supabase
+        .from("shopping_cart")
+        .delete()
+        .eq("id", cardInfo.id);
+      setLoading((prev) => ({ ...prev, del: false }));
+    } catch (error) {
       toast({
-        title: "آیتم مورد نظر حذف گردید",
+        title: "خطا",
         description: "",
       });
     }
@@ -36,6 +44,84 @@ const CardItem = ({ cardInfo }: any) => {
     }
   };
 
+  const handleAddItem = async () => {
+    const supabase = await createClient();
+    try {
+      setLoading((prev) => ({ ...prev, inc: true }));
+      //Get the authenticated user
+      const { data: authData, error: authError } =
+        await supabase.auth.getUser();
+      if (authError || !authData?.user) {
+        console.error("Error fetching authenticated user:", authError?.message);
+        return;
+      }
+
+      const authId = authData.user.id;
+
+      // Step 2: Fetch user ID from the "users" table
+      const { data: userData, error: userError } = await supabase
+        .from("users")
+        .select("id")
+        .eq("auth_id", authId)
+        .limit(1) // Ensure no multi-row errors
+        .single(); // Safe because we use limit(1)
+
+      if (userError || !userData) {
+        console.error(
+          "Error fetching user from users table:",
+          userError?.message
+        );
+        return;
+      }
+
+      const userId = userData.id;
+
+      // Step 3: Check if the user already has an item in the shopping cart
+      const { data: cartItem, error: cartError } = await supabase
+        .from("shopping_cart")
+        .select("id, quantity")
+        .eq("user_id", userId)
+        .limit(1) // Ensure no multi-row errors
+        .single(); // Safe because we use limit(1)
+
+      if (cartError && cartError.details !== "No rows found") {
+        console.error("Error checking shopping cart:", cartError?.message);
+        return;
+      }
+
+      if (cartItem) {
+        // Step 4: Increment quantity if item exists
+        const { error: updateError } = await supabase
+          .from("shopping_cart")
+          .update({ quantity: cartItem.quantity + 1 }) // Increment by 1
+          .eq("id", cartItem.id);
+        setLoading((prev) => ({ ...prev, inc: false }));
+
+        if (updateError) {
+          console.error("Error updating quantity:", updateError.message);
+          return;
+        }
+
+        console.log("Item quantity incremented successfully.");
+      }
+      // else {
+      //   // Step 5: Insert new item if not in the shopping cart
+      //   const { error: insertError } = await supabase
+      //     .from("shopping_cart")
+      //     .insert([{ user_id: userId, quantity: 1 }]);
+
+      //   if (insertError) {
+      //     console.error("Error adding new item:", insertError.message);
+      //     return;
+      //   }
+
+      //   console.log("New item added to shopping cart successfully.");
+      // }
+    } catch (error) {
+      console.error("Unexpected error:", error);
+    }
+  };
+
   useEffect(() => {
     const fetchData = async () => {
       await getProductImage();
@@ -45,7 +131,7 @@ const CardItem = ({ cardInfo }: any) => {
   }, []);
 
   return (
-    <div className="flex flex-col items-center border gap-2 rounded-lg p-1 justify-center ">
+    <div className="flex flex-col items-center border gap-2 rounded-lg p-1 justify-center box-border">
       <div className="flex flex-col gap-2">
         {productImage ? (
           <Image
@@ -61,14 +147,26 @@ const CardItem = ({ cardInfo }: any) => {
         {/* <div className="w-full">{cardInfo.}</div> */}
         <div className="flex w-full justify-evenly gap-2">
           <div className="flex gap-3 items-center ">
-            <Button variant={"secondary"}>+</Button>
+            <Button
+              variant={"ghost"}
+              className="border text-black rounded-md"
+              onClick={handleAddItem}
+            >
+              {inc ? <Loader /> : <Icon name="plus" />}
+            </Button>
             <p>مقدار</p>
             <p>{cardInfo.quantity}</p>
-            <Button variant={"secondary"}>-</Button>
+            <Button variant={"ghost"} className="border text-black rounded-md">
+              <Icon name="minus" />
+            </Button>
           </div>
           <div>
-            <Button variant={"secondary"} onClick={handleDeleteItem}>
-              <Icon name="trash"></Icon>
+            <Button
+              variant={"danger"}
+              onClick={handleDeleteItem}
+              className="border  rounded-md"
+            >
+              {del ? <Loader /> : <Icon name="trash" strokeWidth={1.5} />}
             </Button>
           </div>
         </div>

@@ -6,10 +6,10 @@ import hero from "../../../public/HP_pack.webp";
 // import heroVideo from "../../../public/";
 
 import Image from "next/image";
-const Hero = () => {
+const Hero = ({ imgSrc }: any) => {
   return (
     <div className="relative aspect-video  w-full h-full md:h-2/3  overflow-hidden">
-      {/* <Image src={hero} alt="hero" width={1000} height={500}></Image> */}
+      <Image src={imgSrc} alt="hero" fill className=""></Image>
       {/* <video
         src="background-video.mp4"
         className="absolute top-0 left-0 right-0 h-full object-cover  filter  brightness-75"
@@ -18,8 +18,6 @@ const Hero = () => {
         muted
         playsInline
       ></video> */}
-      This is hero section
-      
     </div>
   );
 };

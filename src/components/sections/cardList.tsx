@@ -20,7 +20,9 @@ type Product = {
 
 const CardList = () => {
   const [data, setData] = useState<Product[]>([]);
+  const [loading, setLoading] = useState(false);
   const { toast } = useToast();
+
   const fetchCards = async () => {
     try {
       const supabase = await createClient();
@@ -54,20 +56,66 @@ const CardList = () => {
   };
 
   const addToCard = async (product: Product) => {
+    setLoading(true);
     const supabase = await createClient();
-    const userId = await getUserId();
-    if (userId) {
-      const { data, error } = await supabase
+    const { data: authData, error: authError } = await supabase.auth.getUser();
+    if (authError || !authData?.user) {
+      return;
+    }
+
+    const authId = authData.user.id;
+    const { data: userData, error: userError } = await supabase
+      .from("users")
+      .select("id")
+      .eq("auth_id", authId)
+      .limit(1) // Ensure no multi-row errors
+      .single(); // Safe because we use limit(1)
+    if (userError || !userData) {
+      return;
+    }
+    const userId = userData.id;
+
+    const { data: cartItem, error: cartError } = await supabase
+      .from("shopping_cart")
+      .select("id, quantity")
+      .eq("user_id", userId)
+      .limit(1) // Ensure no multi-row errors
+      .single(); // Safe because we use limit(1)
+
+    if (cartError && cartError.details !== "No rows found") {
+      return;
+    }
+
+    if (cartItem) {
+      // Step 4: Increment quantity if item exists
+      const { error: updateError } = await supabase
         .from("shopping_cart")
-        .insert([{ product_id: product.id, user_id: userId, quantity: 1 }])
-        .select();
-      if (!error) {
+        .update({ quantity: cartItem.quantity + 1 }) // Increment by 1
+        .eq("id", cartItem.id);
+      setLoading(false);
+
+      if (updateError) {
+        return;
+      } else {
         toast({
           title: "سبد خرید به روزرسانی شد",
           variant: "success",
         });
       }
     }
+    // const userId = await getUserId();
+    // if (userId) {
+    //   const { data, error } = await supabase
+    //     .from("shopping_cart")
+    //     .insert([{ product_id: product.id, user_id: userId, quantity: 1 }])
+    //     .select();
+    //   if (!error) {
+    //     toast({
+    //       title: "سبد خرید به روزرسانی شد",
+    //       variant: "success",
+    //     });
+    //   }
+    // }
   };
 
   return (
