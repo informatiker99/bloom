@@ -89,7 +89,7 @@ const ShoppingCard = () => {
   }, []);
 
   if (loading) {
-    return <Loader size="sm"/>;
+    return <Loader size="sm" />;
   }
 
   return (
@@ -116,7 +116,7 @@ const ShoppingCard = () => {
           </DrawerDescription>
 
           <DrawerFooter className="p-4 flex flex-col items-center border-t border-gray-200">
-            <Button 
+            <Button
               className="md:w-1/2 w-full"
               onClick={() => router.push("/customerDashboard/basket")}
             >

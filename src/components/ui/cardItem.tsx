@@ -19,6 +19,7 @@ const CardItem = ({ cardInfo }: any) => {
   const handleDeleteItem = async () => {
     setLoading((prev) => ({ ...prev, del: true }));
     const supabase = await createClient();
+
     try {
       const { error, data, status } = await supabase
         .from("shopping_cart")
