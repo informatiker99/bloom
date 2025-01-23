@@ -109,9 +109,9 @@ const Footer = () => {
             <p>+98 9384935387</p>
           </div>
 
-          <div className="flex pt-2 text-gray-400">
-            <Icon name="mail" className="mr-2" />
+          <div className="flex pt-4 text-gray-400">
             <p>support@coffeebloom.com</p>
+            <Icon name="mail" className="mr-2" />
           </div>
         </div>
       </div>

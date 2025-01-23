@@ -11,7 +11,6 @@ export const signUpAction = async (formData: FormData) => {
   // const origin = (await headers()).get("origin");
 
   
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   const email = formData.get("email")?.toString();
   const fullname = formData.get("fullname")?.toString();
   const password = formData.get("password")?.toString();

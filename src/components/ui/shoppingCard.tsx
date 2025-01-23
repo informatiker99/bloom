@@ -77,25 +77,28 @@ const ShoppingCard = () => {
       setUserId(userId);
       setIsUserLoggedIn(true);
       await fetchShoppingCart(userId);
+      setLoading(false);
     } else {
       setIsUserLoggedIn(false);
     }
-    setLoading(false);
   };
 
-  
+  // if (loading) {
+  //   return <Loader size="sm" />;
+  // }
+
+  const handleCardUpdate = async () => {
+    await fetchShoppingCart(userId);
+  };
+
   // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => {
     fetchData();
   }, []);
 
-  if (loading) {
-    return <Loader size="sm" />;
-  }
-
-  const handleCardUpdate = async () => {
-    await fetchShoppingCart(userId);
-  };
+  useEffect(() => {
+    handleCardUpdate();
+  }, [shoppingCartCount]);
 
   return (
     <Drawer>

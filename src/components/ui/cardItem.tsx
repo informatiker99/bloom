@@ -175,7 +175,6 @@ const CardItem = ({ cardInfo, onUpdate }: any) => {
     }
   };
   
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => {
     const fetchData = async () => {
       await getProductImage();
