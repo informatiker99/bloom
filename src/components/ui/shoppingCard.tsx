@@ -92,6 +92,10 @@ const ShoppingCard = () => {
     return <Loader size="sm" />;
   }
 
+  const handleCardUpdate = async () => {
+    await fetchShoppingCart(userId);
+  };
+
   return (
     <Drawer>
       <DrawerTrigger className="relative">
@@ -111,6 +115,7 @@ const ShoppingCard = () => {
                 key={`${item.id}-${index}`}
                 cardInfo={item}
                 userId={userId}
+                onUpdate={handleCardUpdate}
               />
             ))}
           </DrawerDescription>

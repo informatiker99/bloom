@@ -8,7 +8,7 @@ import { useToast } from "@/hooks/use-toast";
 import Loader from "./loader";
 import { getUserId } from "@/lib/utils";
 
-const CardItem = ({ cardInfo }: any) => {
+const CardItem = ({ cardInfo, onUpdate }: any) => {
   const { toast } = useToast();
   const [productImage, setProductImage] = useState<string>("");
   const [{ inc, dec, del }, setLoading] = useState({
@@ -27,6 +27,11 @@ const CardItem = ({ cardInfo }: any) => {
         .delete()
         .eq("id", cardInfo.id);
       setLoading((prev) => ({ ...prev, del: false }));
+      onUpdate();
+      toast({
+        title: "محصول از سبد خرید حذف شد",
+        variant: "success",
+      });
     } catch (error) {
       toast({
         title: "خطا",
@@ -60,6 +65,7 @@ const CardItem = ({ cardInfo }: any) => {
         .eq("user_id", userId?.id)
         .limit(1) // Ensure no multi-row errors
         .single(); // Safe because we use limit(1)
+      onUpdate();
 
       if (cartError && cartError.details !== "No rows found") {
         console.error("Error checking shopping cart:", cartError?.message);
@@ -71,7 +77,10 @@ const CardItem = ({ cardInfo }: any) => {
           .from("shopping_cart")
           .update({ quantity: cartItem.quantity + 1 }) // Increment by 1
           .eq("id", cartItem.id);
+        onUpdate();
         setLoading((prev) => ({ ...prev, inc: false }));
+        onUpdate();
+
         toast({
           title: "به سبد خرید اضافه شد",
           variant: "success",
@@ -90,6 +99,8 @@ const CardItem = ({ cardInfo }: any) => {
         const { error: insertError } = await supabase
           .from("shopping_cart")
           .insert([{ user_id: userId?.id, quantity: 1 }]);
+        onUpdate();
+
         toast({
           title: "به سبد خرید آضافه شد",
           variant: "success",
@@ -126,6 +137,7 @@ const CardItem = ({ cardInfo }: any) => {
         console.error("Error checking shopping cart:", cartError?.message);
         return;
       }
+      onUpdate();
 
       if (cartItem) {
         // Step 4: Decrement quantity if item exists . at least one item
@@ -156,6 +168,7 @@ const CardItem = ({ cardInfo }: any) => {
             variant: "success",
           });
         }
+        onUpdate();
       }
     } catch (error) {
       console.error("Unexpected error:", error);
@@ -168,6 +181,7 @@ const CardItem = ({ cardInfo }: any) => {
     };
 
     fetchData();
+    onUpdate();
   }, []);
 
   return (
