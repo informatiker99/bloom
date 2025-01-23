@@ -8,16 +8,16 @@ import { redirect } from "next/navigation";
 export const signUpAction = async (formData: FormData) => {
   const supabase = await createClient();
 
-  const origin = (await headers()).get("origin");
+  // const origin = (await headers()).get("origin");
 
-  const email = formData.get("email")?.toString()!;
+  
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const email = formData.get("email")?.toString();
   const fullname = formData.get("fullname")?.toString();
-  const password = formData.get("password")?.toString()!;
+  const password = formData.get("password")?.toString();
   const phoneNumber = formData.get("phoneNumber");
   const address = formData.get("address");
   const postalCode = formData.get("postalCode");
-
-  console.log(formData);
 
   // if (!email || !password || !phoneNumber || fullname) {
   //   return encodedRedirect(
@@ -37,7 +37,7 @@ export const signUpAction = async (formData: FormData) => {
     console.error(error.code + " " + error.message);
     return encodedRedirect("error", "/signup", error.message);
   } else {
-    const { data: user } = await supabase.from("users").insert([
+    const {} = await supabase.from("users").insert([
       {
         email,
         password,

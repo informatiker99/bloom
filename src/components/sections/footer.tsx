@@ -2,7 +2,7 @@ import localFont from "next/font/local";
 import Icon from "../ui/icon";
 import { cn } from "@/utils/cn";
 import Link from "next/link";
-// import {}from "../../../public/fonts"
+
 const ahang = localFont({ src: "../../../public/fonts/Ahang-Regular.ttf" });
 
 const Footer = () => {

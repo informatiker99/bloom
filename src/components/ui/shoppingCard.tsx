@@ -13,7 +13,6 @@ import {
 import { Button } from "./button";
 import Icon from "./icon";
 import { createClient } from "@/utils/supabase/client";
-import Link from "next/link";
 import CardItem from "./cardItem";
 import { useRouter } from "next/navigation";
 import Badge from "./badge";
@@ -84,6 +83,8 @@ const ShoppingCard = () => {
     setLoading(false);
   };
 
+  
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => {
     fetchData();
   }, []);

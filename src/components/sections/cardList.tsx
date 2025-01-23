@@ -35,7 +35,8 @@ const CardList = () => {
       console.log(err);
     }
   };
-
+  
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => {
     fetchCards();
   }, []);
@@ -179,7 +180,7 @@ const CardList = () => {
               </div>
               <div className="flex w-full justify-between py-2 px-4 flex-col md:flex-row gap-2">
                 <Button size={"sm"} onClick={() => addToCard(product)}>
-                  افزدن به سبد خرید
+                  {loading ? <Loader></Loader> : "افزدن به سبد خرید"}
                 </Button>
                 <Button size={"sm"} variant={"link"}>
                   اطلاعات بیشتر

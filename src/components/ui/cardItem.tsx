@@ -143,7 +143,7 @@ const CardItem = ({ cardInfo, onUpdate }: any) => {
         // Step 4: Decrement quantity if item exists . at least one item
         const { id, quantity } = cartItem;
         if (quantity > 1) {
-          const { error: updateError } = await supabase
+          const {} = await supabase
             .from("shopping_cart")
             .update({ quantity: quantity - 1 })
             .eq("id", id);
@@ -174,7 +174,8 @@ const CardItem = ({ cardInfo, onUpdate }: any) => {
       console.error("Unexpected error:", error);
     }
   };
-
+  
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => {
     const fetchData = async () => {
       await getProductImage();
