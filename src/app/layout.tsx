@@ -22,6 +22,7 @@ export const metadata: Metadata = {
 };
 
 const iranSans = localFont({ src: "../../public/fonts/sansx_regular.ttf" });
+// const ahang = localFont({ src: "../../public/fonts/Ahang-Regular.ttf" });
 
 export default function RootLayout({
   children,
