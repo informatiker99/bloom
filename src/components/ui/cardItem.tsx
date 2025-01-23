@@ -50,40 +50,14 @@ const CardItem = ({ cardInfo }: any) => {
     const supabase = await createClient();
     try {
       setLoading((prev) => ({ ...prev, inc: true }));
-      //Get the authenticated user
-      // const { data: authData, error: authError } =
-      //   await supabase.auth.getUser();
-      // if (authError || !authData?.user) {
-      //   console.error("Error fetching authenticated user:", authError?.message);
-      //   return;
-      // }
-
-      // const authId = authData.user.id;
-
-      // // Step 2: Fetch user ID from the "users" table
-      // const { data: userData, error: userError } = await supabase
-      //   .from("users")
-      //   .select("id")
-      //   .eq("auth_id", authId)
-      //   .limit(1) // Ensure no multi-row errors
-      //   .single(); // Safe because we use limit(1)
-
-      // if (userError || !userData) {
-      //   console.error(
-      //     "Error fetching user from users table:",
-      //     userError?.message
-      //   );
-      //   return;
-      // }
-
-      // const userId = userData.id;
+      //Get the authenticated user and Fetch user ID from the "users" table
       const userId = await getUserId();
 
       // Step 3: Check if the user already has an item in the shopping cart
       const { data: cartItem, error: cartError } = await supabase
         .from("shopping_cart")
         .select("id, quantity")
-        .eq("user_id", userId)
+        .eq("user_id", userId?.id)
         .limit(1) // Ensure no multi-row errors
         .single(); // Safe because we use limit(1)
 
@@ -91,17 +65,22 @@ const CardItem = ({ cardInfo }: any) => {
         console.error("Error checking shopping cart:", cartError?.message);
         return;
       }
-
-      if (cartItem) {
+      if (cartItem?.quantity) {
         // Step 4: Increment quantity if item exists
         const { error: updateError } = await supabase
           .from("shopping_cart")
           .update({ quantity: cartItem.quantity + 1 }) // Increment by 1
           .eq("id", cartItem.id);
         setLoading((prev) => ({ ...prev, inc: false }));
-
+        toast({
+          title: "به سبد خرید اضافه شد",
+          variant: "success",
+        });
         if (updateError) {
-          console.error("Error updating quantity:", updateError.message);
+          toast({
+            title: "خطا در به روزرسانی سبد خرید",
+            variant: "destructive",
+          });
           return;
         }
 
@@ -110,15 +89,23 @@ const CardItem = ({ cardInfo }: any) => {
         // Step 5: Insert new item if not in the shopping cart
         const { error: insertError } = await supabase
           .from("shopping_cart")
-          .insert([{ user_id: userId, quantity: 1 }]);
-
+          .insert([{ user_id: userId?.id, quantity: 1 }]);
+        toast({
+          title: "به سبد خرید آضافه شد",
+          variant: "success",
+        });
         if (insertError) {
           console.error("Error adding new item:", insertError.message);
           return;
         }
       }
     } catch (error) {
-      console.error("Unexpected error:", error);
+      toast({
+        title: "خطا در به روزرسانی سبد خرید",
+        variant: "destructive",
+      });
+    } finally {
+      setLoading((prev) => ({ ...prev, inc: false }));
     }
   };
 
@@ -127,7 +114,6 @@ const CardItem = ({ cardInfo }: any) => {
     try {
       const userId = await getUserId();
       setLoading((prev) => ({ ...prev, dec: true }));
-      console.log(userId?.id);
 
       const { data: cartItem, error: cartError } = await supabase
         .from("shopping_cart")
@@ -150,6 +136,10 @@ const CardItem = ({ cardInfo }: any) => {
             .update({ quantity: quantity - 1 })
             .eq("id", id);
           setLoading((prev) => ({ ...prev, dec: false }));
+          toast({
+            title: "سبد خرید به روز رسانی شد",
+            variant: "success",
+          });
         } else {
           const { error: deleteError } = await supabase
             .from("shopping_cart")
@@ -161,6 +151,10 @@ const CardItem = ({ cardInfo }: any) => {
             console.error("Error deleting item:", deleteError);
             setLoading((prev) => ({ ...prev, dec: false }));
           }
+          toast({
+            title: "سبد خرید به روز رسانی شد",
+            variant: "success",
+          });
         }
       }
     } catch (error) {
@@ -207,7 +201,7 @@ const CardItem = ({ cardInfo }: any) => {
               className="border text-black rounded-md"
               onClick={handleDecrement}
             >
-              <Icon name="minus" />
+              {dec ? <Loader /> : <Icon name="minus" />}
             </Button>
           </div>
           <div>
