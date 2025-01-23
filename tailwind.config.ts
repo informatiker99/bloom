@@ -14,6 +14,7 @@ const config: Config = {
           "card-heading": "#565656",
           "card-p": "#112E45",
           "card-bg": "#FFFFFC",
+          slogan: "#333333",
         },
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",

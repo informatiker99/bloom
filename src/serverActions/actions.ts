@@ -10,13 +10,12 @@ export const signUpAction = async (formData: FormData) => {
 
   // const origin = (await headers()).get("origin");
 
-  
   const email = formData.get("email")?.toString();
   const fullname = formData.get("fullname")?.toString();
   const password = formData.get("password")?.toString();
-  const phoneNumber = formData.get("phoneNumber");
-  const address = formData.get("address");
-  const postalCode = formData.get("postalCode");
+  const phoneNumber = formData.get("phoneNumber")?.toString();
+  const address = formData.get("address")?.toString();
+  const postalCode = formData.get("postalCode")?.toString();
 
   // if (!email || !password || !phoneNumber || fullname) {
   //   return encodedRedirect(
@@ -25,27 +24,29 @@ export const signUpAction = async (formData: FormData) => {
   //     "Email and password are required"
   //   );
   // }
+  try {
+    const { error, data } = await supabase.auth.signUp({
+      email,
+      password,
+    });
 
-  const { error, data } = await supabase.auth.signUp({
-    email,
-    password,
-  });
-  console.log(data);
-
-  if (error) {
-    console.error(error.code + " " + error.message);
-    return encodedRedirect("error", "/signup", error.message);
-  } else {
-    const {} = await supabase.from("users").insert([
-      {
-        email,
-        password,
-        phoneNumber,
-        fullname,
-        address,
-        postalCode,
-      },
-    ]);
+    if (error) {
+      console.error(error.code + " " + error.message);
+    } else {
+      const { error: insertError } = await supabase.from("users").insert([
+        {
+          email,
+          phoneNumber,
+          fullname,
+          address,
+          postalCode,
+          role: "customer",
+        },
+      ]);
+      return redirect("/");
+    }
+  } catch (error) {
+    console.error(error);
   }
 };
 

@@ -1,9 +1,10 @@
+import Header from "@/components/header/header";
 import React from "react";
 
 const layout = ({ children }: { children: React.ReactNode }) => {
   return (
     <div>
-      <h1>layout</h1>
+      <Header></Header>
       {children}
     </div>
   );

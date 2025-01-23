@@ -64,7 +64,7 @@ const Header = () => {
   ];
 
   return (
-    <header className="w-full grid grid-cols-3 items-center justify-between p-3 relative bg-orange-50 ">
+    <header className="w-full grid grid-cols-3 items-center justify-between p-1 md:p-3 relative bg-orange-50 ">
       <nav className=" flex items-center justify-between py-2 ">
         <MobileSheetHeader linkCollection={headerLinksInMobileSheet} />
         <ul className="hidden md:flex">
@@ -79,7 +79,7 @@ const Header = () => {
       </nav>
       <div className=" w-full flex justify-center">
         <Link href="/">
-          <Image src={logo} alt="logo" className="size-7 md:size-9" />
+          <Image src={logo} alt="logo" className="size-7 md:size-9 hover:opacity-80" />
         </Link>
       </div>
 

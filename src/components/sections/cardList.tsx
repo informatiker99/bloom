@@ -6,6 +6,7 @@ import Heading from "../typography/heading";
 import { Button } from "../ui/button";
 import Loader from "../ui/loader";
 import { useToast } from "@/hooks/use-toast";
+import Link from "next/link";
 type Product = {
   id: string;
   name: string;
@@ -177,13 +178,16 @@ const CardList = () => {
               <div className="text-bl-card-p ">
                 <p className="text-sm">{product.description}</p>
               </div>
-              <div className="flex w-full justify-between py-2 px-4 flex-col md:flex-row gap-2">
+              <div className="flex w-full justify-between  py-4 px-4 flex-col md:flex-row gap-3">
                 <Button size={"sm"} onClick={() => addToCard(product)}>
                   افزدن به سبد خرید
                 </Button>
-                <Button size={"sm"} variant={"link"}>
+                <Link
+                  className="text-xs text-bl-card-heading hover:underline"
+                  href={`/products/bestsellers/id?productId=${product.id}`}
+                >
                   اطلاعات بیشتر
-                </Button>
+                </Link>
               </div>
             </div>
           </div>

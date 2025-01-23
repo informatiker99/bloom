@@ -9,7 +9,7 @@ const Footer = () => {
   return (
     <footer
       className={cn(
-        "bg-gray-900 text-gray-100 py-8 md:h-[400px]",
+        "bg-gray-900 text-gray-100 py-12 md:h-[400px]",
         ahang.className
       )}
     >
@@ -110,13 +110,13 @@ const Footer = () => {
           </div>
 
           <div className="flex pt-4 text-gray-400">
-            <p>support@coffeebloom.com</p>
             <Icon name="mail" className="mr-2" />
+            <p>bloom-sup@gmail.com</p>
           </div>
         </div>
       </div>
 
-      <div className="border-t border-gray-700 mt-12 text-center text-sm text-gray-400">
+      <div className="border-t border-gray-700 mt-12 flex items-center justify-center text-center text-sm text-gray-400">
         <p>
           &copy; {new Date().getFullYear()} Bloom Coffee. تمامی حقوق محفوظ است.
         </p>
