@@ -35,7 +35,7 @@ export default function RootLayout({
         className={`${iranSans.className} ${geistMono.variable} antialiased min-h-screen`}
       >
         <Toaster></Toaster>
-        <main>{children}</main>
+        <main className="min-h-screen bg-bl-porcelain-White">{children}</main>
         <Footer></Footer>
       </body>
     </html>

@@ -15,6 +15,12 @@ const config: Config = {
           "card-p": "#112E45",
           "card-bg": "#FFFFFC",
           slogan: "#333333",
+          warning: "#FB8F37",
+          "special-red": "E60022",
+          creme: "F2E8CE",
+          jade: "02272C",
+          "porcelain-White": "#FAFAFA",
+
         },
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",

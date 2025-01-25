@@ -109,6 +109,8 @@ const createOrders = async (supabase, cartItems, userId) => {
 // Helper function to fetch the user orders for showing in UI
 
 const fetchUserOrders = async (supabase, userId) => {
+  console.log(userId);
+  
   const { data, error } = await supabase
     .from("orders")
     .select(
@@ -126,10 +128,27 @@ const fetchUserOrders = async (supabase, userId) => {
         )
       `
     )
-    .eq("user_id", userId);
-  console.log(data[0]);
+    .eq("user_id", userId)
+    .eq("status", "pending");
+  console.log(data);
 
   if (error) throw new Error("Failed to fetch orders");
+  return data;
+};
+
+//  Helper function to add an item to user's shopping cart
+const addToCart = async (supabase, userId, productId, quantity) => {
+  const { data, error } = await supabase
+    .from("shopping_cart")
+    .insert([{ user_id: userId, product_id: productId, quantity }])
+    .onConflict(["user_id", "product_id"]) // Prevent overwriting existing rows
+    .merge(); // Update the quantity if the row already exists
+
+  if (error) {
+    console.error("Error adding to cart:", error.message);
+    throw new Error("Failed to add to cart");
+  }
+
   return data;
 };
 
@@ -140,4 +159,5 @@ export {
   updateCartStatus,
   createOrders,
   fetchUserOrders,
+  addToCart,
 };

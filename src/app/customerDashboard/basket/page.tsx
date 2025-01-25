@@ -98,18 +98,37 @@ const Basket = () => {
     { key: "total_price", label: "جمع قیمت", id: 7 },
   ];
 
-  const tableData = [
-    { id: 1, name: "John Doe", email: "john@example.com" },
-    { id: 2, name: "Jane Smith", email: "jane@example.com" },
-  ];
-
   return (
-    <div className="flex flex-col">
-      {error && <div className="text-red-500">{error}</div>}
-      <Button onClick={handleCheckout} disabled={loading}>
-        {loading ? "Processing..." : "Checkout"}
-      </Button>
-      <BasicTable tableHeader={tableHeader} data={userOrderData}></BasicTable>
+    <div className="flex flex-col w-full gap-1">
+      {/* {error && <div className="text-red-500">{error}</div>} */}
+      <div className="grid grid-cols-2 md:grid-cols-3 w-full p-5 justify-center gap-3">
+        <div className="w-full col-span-full md:col-span-2 scroll">
+          <BasicTable
+            tableHeader={tableHeader}
+            data={userOrderData}
+          ></BasicTable>
+        </div>
+        <div className="w-full flex flex-col items-center p-5 col-span-full md:col-span-1 border border-bl-card-heading">
+          <div>
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Ad
+            cupiditate commodi dolorem odio accusamus distinctio unde, molestiae
+            asperiores soluta consequatur nisi dignissimos aperiam, tempore
+            voluptatem dolores voluptates quisquam nostrum? Corporis.
+          </div>
+          <div className="flex w-full flex-col md:flex-row gap-4">
+            <Button
+              onClick={handleCheckout}
+              disabled={loading}
+              className="w-full"
+            >
+              {loading ? "در حال پردازش" : "تایید و پرداخت"}
+            </Button>
+            <Button  className="w-ful" variant="warning">
+              بازگشت به صفحه اصلی
+            </Button>
+          </div>
+        </div>
+      </div>
     </div>
   );
 };
