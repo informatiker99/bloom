@@ -10,12 +10,12 @@ import {
   updateCartStatus,
   createOrders,
 } from "@/lib/utils";
+import BasicTable from "@/components/ui/table";
 
 const Basket = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-
-  
+  const [userOrderData, setUserOrderData] = useState([]);
 
   const handleCheckout = async () => {
     setLoading(true);
@@ -55,7 +55,9 @@ const Basket = () => {
       });
 
       // fethc the users order to show in UI
-      await fetchUserOrders(supabase, userId.id);
+      const userOrders = await fetchUserOrders(supabase, userId.id);
+      console.log(userOrders);
+
       // Update product stock
       await updateProductStock(supabase, products, cartItems);
 
@@ -74,14 +76,32 @@ const Basket = () => {
     }
   };
 
-  // useEffect(() => {
-    
-  // const fetchUserOder  =async ()=>{
+  useEffect(() => {
+    const fetchUserOder = async () => {
+      const supabase = await createClient();
+      const userId = await getUserId();
 
-  // }
-    
-  // }, [])
-  
+      const userOrders = await fetchUserOrders(supabase, userId.id);
+      console.log(userOrders);
+      setUserOrderData(userOrders);
+    };
+
+    fetchUserOder();
+  }, []);
+  const tableHeader = [
+    { key: "created_at", label: "تاریخ ثبت سفارش", id: 1 },
+    { key: "products.name", label: "نام محصول", id: 2 },
+    { key: "product_id", label: "شناسه محصول", id: 3 },
+    { key: "products.price", label: " قیمت", id: 4 },
+    { key: "quantity", label: " تعداد", id: 5 },
+    { key: "status", label: " وضعیت سفارش", id: 6 },
+    { key: "total_price", label: "جمع قیمت", id: 7 },
+  ];
+
+  const tableData = [
+    { id: 1, name: "John Doe", email: "john@example.com" },
+    { id: 2, name: "Jane Smith", email: "jane@example.com" },
+  ];
 
   return (
     <div className="flex flex-col">
@@ -89,6 +109,7 @@ const Basket = () => {
       <Button onClick={handleCheckout} disabled={loading}>
         {loading ? "Processing..." : "Checkout"}
       </Button>
+      <BasicTable tableHeader={tableHeader} data={userOrderData}></BasicTable>
     </div>
   );
 };

@@ -127,7 +127,7 @@ const fetchUserOrders = async (supabase, userId) => {
       `
     )
     .eq("user_id", userId);
-  console.log(data);
+  console.log(data[0]);
 
   if (error) throw new Error("Failed to fetch orders");
   return data;

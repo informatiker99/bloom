@@ -32,7 +32,7 @@ export default function RootLayout({
   return (
     <html lang="en" dir="rtl">
       <body
-        className={`${iranSans.className} ${geistMono.variable} antialiased `}
+        className={`${iranSans.className} ${geistMono.variable} antialiased min-h-screen`}
       >
         <Toaster></Toaster>
         <main>{children}</main>
