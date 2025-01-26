@@ -109,28 +109,25 @@ const createOrders = async (supabase, cartItems, userId) => {
 // Helper function to fetch the user orders for showing in UI
 
 const fetchUserOrders = async (supabase, userId) => {
-  console.log(userId);
-  
   const { data, error } = await supabase
-    .from("orders")
+    .from("shopping_cart")
     .select(
       `
-        id, 
-        product_id, 
-        quantity, 
-        total_price, 
-        status, 
-        created_at,
-        products (
-          name, 
-          price, 
-          image_url
-        )
-      `
+    id,
+    user_id,
+    product_id,
+    quantity,
+    status,
+    created_at,
+    products (
+      name,
+      price,
+      image_url
+    )
+  `
     )
     .eq("user_id", userId)
     .eq("status", "pending");
-  console.log(data);
 
   if (error) throw new Error("Failed to fetch orders");
   return data;

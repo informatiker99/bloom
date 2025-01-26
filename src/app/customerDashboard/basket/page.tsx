@@ -82,8 +82,17 @@ const Basket = () => {
       const userId = await getUserId();
 
       const userOrders = await fetchUserOrders(supabase, userId.id);
-      console.log(userOrders);
       setUserOrderData(userOrders);
+
+      console.log(userOrders);
+      userOrders.reduce((prev, next) => {
+        console.log(prev);
+      });
+      // const totalPrice = userOrderData.reduce((sum, item) => {
+      //   console.log(sum, item);
+
+      //   // return sum + item.quantity * item.products.price;
+      // });
     };
 
     fetchUserOder();
@@ -95,7 +104,7 @@ const Basket = () => {
     { key: "products.price", label: " قیمت", id: 4 },
     { key: "quantity", label: " تعداد", id: 5 },
     { key: "status", label: " وضعیت سفارش", id: 6 },
-    { key: "total_price", label: "جمع قیمت", id: 7 },
+    // { key: "total_price", label: "جمع قیمت", id: 7 },
   ];
 
   return (
@@ -123,7 +132,7 @@ const Basket = () => {
             >
               {loading ? "در حال پردازش" : "تایید و پرداخت"}
             </Button>
-            <Button  className="w-ful" variant="warning">
+            <Button className="w-ful" variant="warning">
               بازگشت به صفحه اصلی
             </Button>
           </div>

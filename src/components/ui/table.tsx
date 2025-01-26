@@ -136,7 +136,7 @@ const tableHeader = [
 
 const BasicTable = ({ data, tableHeader }) => {
   return (
-    <div className="rounded-md border ">
+    <div className="rounded-sm border ">
       <Table className="overflow-x-auto">
         <TableHeader>
           <TableRow>
