@@ -119,61 +119,53 @@ export {
   TableCaption,
 };
 
-const data = [
-  { id: 1, name: "John Doe", email: "john@example.com" },
-  { id: 2, name: "Jane Smith", email: "jane@example.com" },
-];
-
-const tableHeader = [
-  { key: "created_at", label: "تاریخ ثبت سفارش", id: 1 },
-  { key: "name", label: "نام محصول", id: 2 },
-  { key: "product_id", label: "شناسه محصول", id: 3 },
-  { key: "price", label: " قیمت", id: 4 },
-  { key: "quantity", label: " تعداد", id: 5 },
-  { key: "status", label: " وضعیت سفارش", id: 6 },
-  { key: "total_price", label: "جمع قیمت", id: 7 },
-];
-
 const BasicTable = ({ data, tableHeader }) => {
   return (
     <div className="rounded-sm border ">
-      <Table className="overflow-x-auto">
-        <TableHeader>
-          <TableRow>
-            {tableHeader.map((headerItem) => {
-              return (
-                <TableHead key={headerItem.id}>{headerItem.label}</TableHead>
-              );
-            })}
-          </TableRow>
-        </TableHeader>
-        <TableBody>
-          {data.length > 0 ? (
-            data.map((item) => (
-              <TableRow key={item.id}>
-                {tableHeader.map((headItem) => {
-                  const keys = headItem.key.split("."); // Split the nested keys
-                  let value = item;
-                  keys.forEach((key) => {
-                    value = value[key]; // Traverse the nested object
-                  });
-                  return (
-                    <TableCell key={headItem.key}>
-                      {value && value.label ? value.label : value}
-                    </TableCell>
-                  );
-                })}
-              </TableRow>
-            ))
-          ) : (
+      <div className="rounded-sm border ">
+        <Table className="overflow-x-auto">
+          <TableHeader>
             <TableRow>
-              <TableCell colSpan={3} className="text-center">
-                No data available.
-              </TableCell>
+              {tableHeader.map((headerItem) => (
+                <TableHead key={headerItem.id}>{headerItem.label}</TableHead>
+              ))}
             </TableRow>
-          )}
-        </TableBody>
-      </Table>
+          </TableHeader>
+          <TableBody>
+            {data.length > 0 ? (
+              data.map((item) => (
+                <TableRow key={item.id}>
+                  {tableHeader.map((headItem) => {
+                    const keys = headItem.key.split("."); // Split the nested keys
+                    let value = item;
+                    keys.forEach((key) => {
+                      value = value[key]; // Traverse the nested object
+                    });
+
+                    return (
+                      <TableCell key={headItem.key}>
+                        {/* Render custom content only if render function is provided */}
+                        {headItem.render
+                          ? headItem.render(item)
+                          : // Otherwise, display the value directly
+                          value && value.label
+                          ? value.label
+                          : value}
+                      </TableCell>
+                    );
+                  })}
+                </TableRow>
+              ))
+            ) : (
+              <TableRow>
+                <TableCell colSpan={3} className="text-center">
+                  No data available.
+                </TableCell>
+              </TableRow>
+            )}
+          </TableBody>
+        </Table>
+      </div>
     </div>
   );
 };

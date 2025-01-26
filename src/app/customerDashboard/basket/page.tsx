@@ -1,6 +1,11 @@
 "use client";
 import { Button } from "@/components/ui/button";
-import { fetchUserOrders, getUserId } from "@/lib/utils";
+import {
+  decrementItem,
+  fetchUserOrders,
+  getUserId,
+  incrementItem,
+} from "@/lib/utils";
 import { createClient } from "@/utils/supabase/client";
 import React, { useEffect, useState } from "react";
 import {
@@ -11,14 +16,26 @@ import {
   createOrders,
 } from "@/lib/utils";
 import BasicTable from "@/components/ui/table";
+import Icon from "@/components/ui/icon";
+import OrderStatus from "@/components/ui/orderStatusChecker";
 
 const Basket = () => {
-  const [loading, setLoading] = useState(false);
+  // const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-  const [userOrderData, setUserOrderData] = useState([]);
+  // const [userOrderData, setUserOrderData] = useState([]);
+  // const [totalPrice, setTotalPrice] = useState<number>(0);
+
+  const initialState = {
+    orderItems: [],
+    loading: false,
+    totalPrice: 0 as number,
+  };
+
+  const [state, setState] = useState(initialState);
+  const { orderItems, loading, totalPrice } = state;
 
   const handleCheckout = async () => {
-    setLoading(true);
+    setState((prev) => ({ ...prev, loading: true }));
     setError("");
     try {
       const supabase = await createClient();
@@ -34,11 +51,6 @@ const Basket = () => {
       // Check stock availability
       const productIds = cartItems.map((item) => item.product_id);
       const products = await fetchProductStock(supabase, productIds);
-      // console.log(products);
-
-      // Debug: Check the data being fetched
-      // console.log("Cart Items:", cartItems);
-      // console.log("Products from DB:", products);
 
       // Ensure each item has enough stock
       cartItems.forEach((item) => {
@@ -55,8 +67,8 @@ const Basket = () => {
       });
 
       // fethc the users order to show in UI
-      const userOrders = await fetchUserOrders(supabase, userId.id);
-      console.log(userOrders);
+      // const userOrders = await fetchUserOrders(supabase, userId.id);
+      // console.log(userOrders);
 
       // Update product stock
       await updateProductStock(supabase, products, cartItems);
@@ -72,7 +84,7 @@ const Basket = () => {
     } catch (err) {
       setError(err.message);
     } finally {
-      setLoading(false);
+      setState((prev) => ({ ...prev, loading: false }));
     }
   };
 
@@ -82,37 +94,94 @@ const Basket = () => {
       const userId = await getUserId();
 
       const userOrders = await fetchUserOrders(supabase, userId.id);
-      setUserOrderData(userOrders);
+      // setUserOrderData(userOrders);
+      setState((prev) => ({ ...prev, orderItems: userOrders }));
 
-      console.log(userOrders);
-      // userOrders.reduce((prev, next) => {
-
-      //   console.log(prev.products.price + next.products.price);
-      //   return prev.products.price + next.products.price;
-      // });
       const totalPrice = userOrders.reduce((total, order) => {
         return total + order.products.price * order.quantity;
       }, 0);
-
-      console.log(`Total Price: ${totalPrice}`);
-
-      // const totalPrice = userOrderData.reduce((sum, item) => {
-      //   console.log(sum, item);
-
-      //   // return sum + item.quantity * item.products.price;
-      // });
+      setState((prev) => ({ ...prev, totalPrice: totalPrice }));
     };
 
     fetchUserOder();
   }, []);
-  const tableHeader = [
-    { key: "created_at", label: "تاریخ ثبت سفارش", id: 1 },
+
+  const handleIncrement = async (row) => {
+    const supabase = await createClient();
+    const userId = await getUserId();
+    await incrementItem(supabase, row.product_id, userId.id);
+    const updatedCart = await fetchUserOrders(supabase, userId.id);
+    setState((prev) => ({ ...prev, orderItems: updatedCart }));
+  };
+  const handleDecrement = async (row) => {
+    const supabase = await createClient();
+    const userId = await getUserId();
+    await decrementItem(supabase, row.product_id, userId.id);
+    const updatedCart = await fetchUserOrders(supabase, userId.id);
+    setState((prev) => ({ ...prev, orderItems: updatedCart }));
+  };
+
+  useEffect(() => {
+    const calculateTotalPrice = () => {
+      const total = orderItems.reduce((total, order) => {
+        return total + order.products.price * order.quantity;
+      }, 0);
+      setState((prev) => ({ ...prev, totalPrice: total }));
+    };
+
+    calculateTotalPrice();
+  }, [orderItems]);
+
+  const tableColumns = [
+    {
+      key: "created_at",
+      label: "تاریخ ثبت سفارش",
+      id: 1,
+      render: (row) => {
+        const date = new Date(row.created_at);
+        return <span>{date.toLocaleDateString("fa-IR")}</span>;
+      },
+    },
     { key: "products.name", label: "نام محصول", id: 2 },
     { key: "product_id", label: "شناسه محصول", id: 3 },
     { key: "products.price", label: " قیمت", id: 4 },
-    { key: "quantity", label: " تعداد", id: 5 },
-    { key: "status", label: " وضعیت سفارش", id: 6 },
-    // { key: "total_price", label: "جمع قیمت", id: 7 },
+    // { key: "quantity", label: " تعداد", id: 5 },
+    {
+      key: "status",
+      label: " وضعیت سفارش",
+      id: 6,
+      render: (row) => {
+        return <OrderStatus status={row.status} />;
+      },
+    },
+    {
+      key: "quantity",
+      label: " تعداد",
+      id: 7,
+      render: (row) => {
+        return (
+          <div className="flex gap-1 items-center">
+            <Button
+              onClick={() => handleIncrement(row)}
+              variant="ghost"
+              size="sm"
+              className="rounded-lg border  hover:bg-blue-50"
+            >
+              <Icon name="plus"></Icon>
+            </Button>
+            <span>{row.quantity}</span>
+            <Button
+              onClick={() => handleDecrement(row)}
+              variant="ghost"
+              size="sm"
+              className="rounded-lg border  hover:bg-blue-50"
+            >
+              <Icon name="minus"></Icon>
+            </Button>
+          </div>
+        );
+      },
+    },
   ];
 
   return (
@@ -120,17 +189,19 @@ const Basket = () => {
       {/* {error && <div className="text-red-500">{error}</div>} */}
       <div className="grid grid-cols-2 md:grid-cols-3 w-full p-5 justify-center gap-3">
         <div className="w-full col-span-full md:col-span-2 scroll">
-          <BasicTable
-            tableHeader={tableHeader}
-            data={userOrderData}
-          ></BasicTable>
+          <BasicTable tableHeader={tableColumns} data={orderItems}></BasicTable>
         </div>
-        <div className="w-full flex flex-col items-center p-5 col-span-full md:col-span-1 border border-bl-card-heading">
-          <div>
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Ad
-            cupiditate commodi dolorem odio accusamus distinctio unde, molestiae
-            asperiores soluta consequatur nisi dignissimos aperiam, tempore
-            voluptatem dolores voluptates quisquam nostrum? Corporis.
+        <div className="w-full flex flex-col items-center p-5 col-span-full md:col-span-1 border border-bl-card-heading gap-4">
+          <div className="w-full flex flex-col items-center">
+            <div className="flex items-center">
+              <p>قیمت کل :</p>
+              <p>{totalPrice}</p>
+              <p>ریال</p>
+            </div>
+            <div>
+              <p>ارسال به:</p>
+              <p>آدرس شما</p>
+            </div>
           </div>
           <div className="flex w-full flex-col md:flex-row gap-4">
             <Button
@@ -141,7 +212,7 @@ const Basket = () => {
               {loading ? "در حال پردازش" : "تایید و پرداخت"}
             </Button>
             <Button className="w-ful" variant="warning">
-              بازگشت به صفحه اصلی
+              بازگشت
             </Button>
           </div>
         </div>

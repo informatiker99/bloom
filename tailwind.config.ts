@@ -20,7 +20,8 @@ const config: Config = {
           creme: "F2E8CE",
           jade: "02272C",
           "porcelain-White": "#FAFAFA",
-
+          "light-blue": "#99D2EB",
+          "light-blue-hover": "#A9D9EF",
         },
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",

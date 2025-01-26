@@ -149,6 +149,70 @@ const addToCart = async (supabase, userId, productId, quantity) => {
   return data;
 };
 
+// Helper function to increase an item in user's shopping card
+
+const incrementItem = async (supabase, productId, userId) => {
+  try {
+    // get current quantity from shopping_cart
+    const { data: cartData, error: fetchError } = await supabase
+      .from("shopping_cart")
+      .select("quantity")
+      .eq("product_id", productId)
+      .eq("user_id", userId)
+      .single();
+
+    const newQuantity = cartData.quantity + 1;
+    if (cartData) {
+      const { data, error } = await supabase
+        .from("shopping_cart")
+        .update({ quantity: newQuantity })
+        .eq("product_id", productId)
+        .eq("user_id", userId)
+        .select();
+      return data;
+    }
+  } catch (error) {
+    console.error(error, "from incrementItme in utils");
+  }
+};
+
+const decrementItem = async (supabase, productId, userId) => {
+  try {
+    // get current quantity from shopping_cart
+    const { data: cartData, error: fetchError } = await supabase
+      .from("shopping_cart")
+      .select("quantity")
+      .eq("product_id", productId)
+      .eq("user_id", userId)
+      .single();
+
+    const newQuantity = cartData.quantity - 1;
+    if (newQuantity > 0) {
+      const { data, error } = await supabase
+        .from("shopping_cart")
+        .update({ quantity: newQuantity })
+        .eq("product_id", productId)
+        .eq("user_id", userId)
+        .select();
+      if (error) {
+        throw new Error(error.message);
+      }
+      return data;
+    } else {
+      const { error } = await supabase
+        .from("shopping_cart")
+        .delete()
+        .eq("product_id", productId)
+        .eq("user_id", userId);
+      if (error) {
+        throw new Error(error.message);
+      }
+    }
+  } catch (error) {
+    console.error(error, "from incrementItme in utils");
+  }
+};
+
 export {
   fetchShoppingCartItems,
   fetchProductStock,
@@ -157,4 +221,6 @@ export {
   createOrders,
   fetchUserOrders,
   addToCart,
+  incrementItem,
+  decrementItem,
 };
