@@ -64,7 +64,7 @@ const Header = () => {
   ];
 
   return (
-    <header className="w-full grid grid-cols-3 items-center justify-between p-1 md:p-3 relative bg-orange-50 ">
+    <header className="w-full grid grid-cols-3 items-center justify-between py-1 px-2 md:p-3 relative bg-orange-50 ">
       <nav className=" flex items-center justify-between py-2 ">
         <MobileSheetHeader linkCollection={headerLinksInMobileSheet} />
         <ul className="hidden md:flex">
@@ -83,7 +83,7 @@ const Header = () => {
         </Link>
       </div>
 
-      <div className="flex gap-3 py-2 " dir="ltr">
+      <div className="flex gap-3 py-2 px-1" dir="ltr">
         <div className="flex  justify-evenly gap-2  w-2/4">
           <div aria-label="ProfileDropdown">
             <ProfileDropdown />

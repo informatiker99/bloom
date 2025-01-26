@@ -183,7 +183,7 @@ const CardList = () => {
                   افزدن به سبد خرید
                 </Button>
                 <Link
-                  className="text-xs text-bl-card-heading hover:underline"
+                  className="text-xs p-2 text-bl-card-heading hover:underline"
                   href={`/products/bestsellers/id?productId=${product.id}`}
                 >
                   اطلاعات بیشتر
