@@ -85,9 +85,17 @@ const Basket = () => {
       setUserOrderData(userOrders);
 
       console.log(userOrders);
-      userOrders.reduce((prev, next) => {
-        console.log(prev);
-      });
+      // userOrders.reduce((prev, next) => {
+
+      //   console.log(prev.products.price + next.products.price);
+      //   return prev.products.price + next.products.price;
+      // });
+      const totalPrice = userOrders.reduce((total, order) => {
+        return total + order.products.price * order.quantity;
+      }, 0);
+
+      console.log(`Total Price: ${totalPrice}`);
+
       // const totalPrice = userOrderData.reduce((sum, item) => {
       //   console.log(sum, item);
 
