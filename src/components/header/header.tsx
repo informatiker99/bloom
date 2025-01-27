@@ -64,7 +64,7 @@ const Header = () => {
   ];
 
   return (
-    <header className="w-full grid grid-cols-3 items-center justify-between p-1 md:p-3 relative bg-orange-50 ">
+    <header className="w-full grid grid-cols-3 items-center justify-between py-1 px-2 md:p-3 relative bg-orange-50 ">
       <nav className=" flex items-center justify-between py-2 ">
         <MobileSheetHeader linkCollection={headerLinksInMobileSheet} />
         <ul className="hidden md:flex">

@@ -7,6 +7,7 @@ import { createClient } from "@/utils/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import Loader from "./loader";
 import { getUserId } from "@/lib/utils";
+import SkeletonDiv from "./skeleton";
 
 const CardItem = ({ cardInfo, onUpdate }: any) => {
   const { toast } = useToast();
@@ -174,7 +175,7 @@ const CardItem = ({ cardInfo, onUpdate }: any) => {
       console.error("Unexpected error:", error);
     }
   };
-  
+
   useEffect(() => {
     const fetchData = async () => {
       await getProductImage();
@@ -196,7 +197,7 @@ const CardItem = ({ cardInfo, onUpdate }: any) => {
             className="w-full rounded-lg"
           ></Image>
         ) : (
-          <Loader />
+          <SkeletonDiv className="h-[200px] w-[200px] rounded-md"></SkeletonDiv>
         )}
         {/* <div className="w-full">{cardInfo.}</div> */}
         <div className="flex w-full justify-evenly gap-2">
