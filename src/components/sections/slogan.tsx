@@ -5,8 +5,8 @@ const Slogan = ({ slogan, src }: { slogan: string; src: any }) => {
   const imageProps: ImageProps = {
     src,
     alt: "slogan",
-    width: 100,
-    height: 100,
+    width: 80,
+    height: 80,
   };
   return (
     <div className="w-full flex flex-col md:flex-row justify-center items-center ">

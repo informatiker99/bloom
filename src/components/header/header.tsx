@@ -83,7 +83,7 @@ const Header = () => {
         </Link>
       </div>
 
-      <div className="flex gap-3 py-2 " dir="ltr">
+      <div className="flex gap-3 p-2 " dir="ltr">
         <div className="flex  justify-evenly gap-2  w-2/4">
           <div aria-label="ProfileDropdown">
             <ProfileDropdown />
