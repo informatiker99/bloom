@@ -12,6 +12,8 @@ import SkeletonDiv from "./skeleton";
 const CardItem = ({ cardInfo, onUpdate }: any) => {
   const { toast } = useToast();
   const [productImage, setProductImage] = useState<string>("");
+  const [productName, setProductName] = useState<string>("");
+
   const [{ inc, dec, del }, setLoading] = useState({
     inc: false,
     dec: false,
@@ -45,10 +47,13 @@ const CardItem = ({ cardInfo, onUpdate }: any) => {
     const supabase = await createClient();
     const { data } = await supabase
       .from("products")
-      .select("image_url")
+      .select("image_url ,name")
       .eq("id", cardInfo.product_id);
     if (data && data.length > 0) {
+      console.log(data);
+
       setProductImage(data[0].image_url);
+      setProductName(data[0].name);
     }
   };
 
@@ -184,14 +189,12 @@ const CardItem = ({ cardInfo, onUpdate }: any) => {
     fetchData();
     onUpdate();
   }, []);
-  console.log(cardInfo);
 
   return (
     <div className="flex flex-col items-center border gap-2 rounded-lg p-1 justify-center box-border">
       <div className="flex flex-col gap-2">
         {productImage ? (
           <Image
-          
             src={productImage}
             alt="image"
             width={200}
@@ -202,8 +205,12 @@ const CardItem = ({ cardInfo, onUpdate }: any) => {
           <SkeletonDiv className="h-[200px] w-[200px] rounded-md"></SkeletonDiv>
         )}
         {/* <div className="w-full">{cardInfo.}</div> */}
-        <div className="flex w-full justify-evenly gap-2">
-          <div>{cardInfo.name}</div>
+        <div className="flex w-full flex-col items-center gap-2">
+          <div>
+            <h3 className="text-xs lg:text-base py-2 text-black">
+              {productName}
+            </h3>
+          </div>
           <div className="flex gap-3 items-center ">
             <Button
               variant={"ghost"}
@@ -221,15 +228,15 @@ const CardItem = ({ cardInfo, onUpdate }: any) => {
             >
               {dec ? <Loader /> : <Icon name="minus" />}
             </Button>
-          </div>
-          <div>
-            <Button
-              variant={"danger"}
-              onClick={handleDeleteItem}
-              className="border  rounded-md"
-            >
-              {del ? <Loader /> : <Icon name="trash" strokeWidth={1.5} />}
-            </Button>
+            <div>
+              <Button
+                variant={"danger"}
+                onClick={handleDeleteItem}
+                className="border  rounded-md"
+              >
+                {del ? <Loader /> : <Icon name="trash" strokeWidth={1.5} />}
+              </Button>
+            </div>
           </div>
         </div>
       </div>

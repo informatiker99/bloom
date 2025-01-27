@@ -21,13 +21,13 @@ import {
 const RecursiveNavigationBar = ({ menuItems }: { menuItems: any[] }) => {
   const renderMenu = (items: any[]) => {
     return items.map((item) => (
-      <NavigationMenuItem key={item.id} className="relative w-full">
+      <NavigationMenuItem key={item.id} className="relative w-full " >
         {item.children ? (
           <>
             {/* Parent Item with Dropdown */}
-            <NavigationMenuTrigger>{item.label}</NavigationMenuTrigger>
-            <NavigationMenuContent className="p-4 bg-white shadow-md rounded-md min-w-[200px] w-auto absolute z-10 mt-2">
-              <ul className="space-y-2">{renderMenu(item.children)}</ul>
+            <NavigationMenuTrigger className="bg-orange-50">{item.label}</NavigationMenuTrigger>
+            <NavigationMenuContent className="p-4 shadow-md rounded-md min-w-[300px] w-auto absolute z-10 mt-2">
+              <ul className="space-y-2 py-2 text-start" dir="rtl">{renderMenu(item.children)}</ul>
             </NavigationMenuContent>
           </>
         ) : (
@@ -35,7 +35,7 @@ const RecursiveNavigationBar = ({ menuItems }: { menuItems: any[] }) => {
           <NavigationMenuLink asChild className="w-full">
             <Link
               href={item.href}
-              className="text-sm font-medium hover:text-blue-500 w-full block"
+              className="text-sm font-medium hover:text-blue-500 w-full block py-2"
             >
               {item.label}
             </Link>
@@ -46,7 +46,7 @@ const RecursiveNavigationBar = ({ menuItems }: { menuItems: any[] }) => {
   };
 
   return (
-    <NavigationMenu>
+    <NavigationMenu dir="rtl" className="w-full hidden lg:flex">
       <NavigationMenuList>{renderMenu(menuItems)}</NavigationMenuList>
     </NavigationMenu>
   );
@@ -152,7 +152,7 @@ const Header = () => {
 
   return (
     <header className="w-full grid grid-cols-3 items-center justify-between p-1 md:p-3 relative bg-orange-50 ">
-      <nav className=" flex items-center justify-between py-2 ">
+      <nav className=" flex items-center justify-between py-2 w-full">
         <MobileSheetHeader linkCollection={headerLinksInMobileSheet} />
         {/* <ul className="hidden md:flex">
           {headerLinks.map((linkItem) => (

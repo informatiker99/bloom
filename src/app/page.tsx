@@ -12,6 +12,7 @@ import img1 from "../../public/slogan/Plan.png";
 import img2 from "../../public/slogan/Roasting (1).png";
 import img3 from "../../public/slogan/Source.webp";
 import img4 from "../../public/slogan/cup.png";
+import Link from "next/link";
 
 const page = () => {
   return (
@@ -33,7 +34,10 @@ const page = () => {
         <CardList></CardList>
         <div className="w-full flex justify-center p-4 ">
           <Button variant={"ghost"} className="border ">
+            <Link href={'products/bestsellers'}>
+            
             مشاهده بیشتر
+            </Link>
           </Button>
         </div>
         <div className="py-10">
