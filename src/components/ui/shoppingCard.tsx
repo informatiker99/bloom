@@ -108,7 +108,7 @@ const ShoppingCard = () => {
       </DrawerTrigger>
 
       {isUserLoggedIn && shoppingCart.length > 0 ? (
-        <DrawerContent className="min-h-1/3 flex flex-col">
+        <DrawerContent className="h-1/2 flex flex-col">
           <DrawerHeader>
             <DrawerTitle className="text-center">سبد خرید</DrawerTitle>
           </DrawerHeader>

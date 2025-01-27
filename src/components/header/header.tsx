@@ -9,14 +9,97 @@ import ShoppingCard from "../ui/shoppingCard";
 
 import ProfileDropdown from "../profile/profileDropdown";
 import MobileSheetHeader from "../ui/mobileSheetHeader";
-import MenuGenerator from "./menuGenerator";
+import {
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+} from "../ui/navigation-menu";
+
+const RecursiveNavigationBar = ({ menuItems }: { menuItems: any[] }) => {
+  const renderMenu = (items: any[]) => {
+    return items.map((item) => (
+      <NavigationMenuItem key={item.id} className="relative w-full">
+        {item.children ? (
+          <>
+            {/* Parent Item with Dropdown */}
+            <NavigationMenuTrigger>{item.label}</NavigationMenuTrigger>
+            <NavigationMenuContent className="p-4 bg-white shadow-md rounded-md min-w-[200px] w-auto absolute z-10 mt-2">
+              <ul className="space-y-2">{renderMenu(item.children)}</ul>
+            </NavigationMenuContent>
+          </>
+        ) : (
+          /* Simple Link for Items Without Children */
+          <NavigationMenuLink asChild className="w-full">
+            <Link
+              href={item.href}
+              className="text-sm font-medium hover:text-blue-500 w-full block"
+            >
+              {item.label}
+            </Link>
+          </NavigationMenuLink>
+        )}
+      </NavigationMenuItem>
+    ));
+  };
+
+  return (
+    <NavigationMenu>
+      <NavigationMenuList>{renderMenu(menuItems)}</NavigationMenuList>
+    </NavigationMenu>
+  );
+};
 
 const Header = () => {
   const headerLinks = [
-    { label: "فروشگاه", href: "/store", id: 1, icon: "coffee" },
-    { label: "پرفروش ترین ها", href: "/bestsellers", id: 2, icon: "" },
-    { label: "مشترکین", href: "/subscribers", id: 3, icon: "" },
-    { label: "درباره ما", href: "/aboutus", id: 4, icon: "" },
+    {
+      label: "فروشگاه",
+      href: "",
+      id: 1,
+      children: [
+        {
+          label: "دستگاه های صنعتی و خانگی",
+          href: "/products/coffee-machines",
+          id: 6,
+        },
+
+        { label: "ملزومات درم آوری", href: "/products/brewing-tools", id: 7 },
+        { label: "فروش عمده و سازمانی", href: "/products/wholesale", id: 8 },
+      ],
+    },
+    {
+      label: "قهوه",
+      href: "/",
+      id: 9,
+      icon: "",
+      children: [
+        {
+          label: "بر اساس برند",
+          href: "/products/brands",
+          id: 3,
+        },
+        {
+          label: "تک خاستگاه",
+          href: "/products/single-origin",
+          id: 4,
+        },
+        {
+          label: "ترکیبی",
+          href: "/products/blends",
+          id: 5,
+        },
+      ],
+    },
+    {
+      label: "پرفروش ترین ها",
+      href: "/products/bestsellers",
+      id: 9,
+      icon: "",
+    },
+    { label: "مشترکین", href: "/subscribers", id: 10 },
+    { label: "درباره ما", href: "/aboutus", id: 11 },
   ];
 
   const headerLinksInMobileSheet = [
@@ -47,7 +130,11 @@ const Header = () => {
             },
           ],
         },
-        { label: "دستگاه های صنعتی و خانگی", href: "/products/coffee-machines", id: 6 },
+        {
+          label: "دستگاه های صنعتی و خانگی",
+          href: "/products/coffee-machines",
+          id: 6,
+        },
 
         { label: "ملزومات درم آوری", href: "/products/brewing-tools", id: 7 },
         { label: "فروش عمده و سازمانی", href: "/products/wholesale", id: 8 },
@@ -64,26 +151,30 @@ const Header = () => {
   ];
 
   return (
-    <header className="w-full grid grid-cols-3 items-center justify-between py-1 px-2 md:p-3 relative bg-orange-50 ">
+    <header className="w-full grid grid-cols-3 items-center justify-between p-1 md:p-3 relative bg-orange-50 ">
       <nav className=" flex items-center justify-between py-2 ">
         <MobileSheetHeader linkCollection={headerLinksInMobileSheet} />
-        <ul className="hidden md:flex">
+        {/* <ul className="hidden md:flex">
           {headerLinks.map((linkItem) => (
             <li key={linkItem.id} className="cursor-pointer px-4">
               <Link href={linkItem.href}>{linkItem.label}</Link>
             </li>
           ))}
-        </ul>
-        {/* <MenuGenerator></MenuGenerator> */}
+        </ul> */}
+        <RecursiveNavigationBar menuItems={headerLinks} />
         {/* Logo */}
       </nav>
       <div className=" w-full flex justify-center">
         <Link href="/">
-          <Image src={logo} alt="logo" className="size-7 md:size-9 hover:opacity-80" />
+          <Image
+            src={logo}
+            alt="logo"
+            className="size-7 md:size-9 hover:opacity-80"
+          />
         </Link>
       </div>
 
-      <div className="flex gap-3 p-2 " dir="ltr">
+      <div className="flex gap-3 py-2 " dir="ltr">
         <div className="flex  justify-evenly gap-2  w-2/4">
           <div aria-label="ProfileDropdown">
             <ProfileDropdown />

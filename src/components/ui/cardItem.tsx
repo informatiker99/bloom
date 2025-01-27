@@ -184,12 +184,14 @@ const CardItem = ({ cardInfo, onUpdate }: any) => {
     fetchData();
     onUpdate();
   }, []);
+  console.log(cardInfo);
 
   return (
     <div className="flex flex-col items-center border gap-2 rounded-lg p-1 justify-center box-border">
       <div className="flex flex-col gap-2">
         {productImage ? (
           <Image
+          
             src={productImage}
             alt="image"
             width={200}
@@ -201,6 +203,7 @@ const CardItem = ({ cardInfo, onUpdate }: any) => {
         )}
         {/* <div className="w-full">{cardInfo.}</div> */}
         <div className="flex w-full justify-evenly gap-2">
+          <div>{cardInfo.name}</div>
           <div className="flex gap-3 items-center ">
             <Button
               variant={"ghost"}

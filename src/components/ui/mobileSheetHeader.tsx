@@ -61,7 +61,7 @@ const MobileSheetHeader = ({ linkCollection }: { linkCollection: any }) => {
   };
   return (
     <Sheet>
-      <SheetTrigger className="md:hidden py-2">
+      <SheetTrigger className="lg:hidden py-2">
         <Icon name="menu" />
       </SheetTrigger>
       <SheetContent className="flex flex-col items-start">
