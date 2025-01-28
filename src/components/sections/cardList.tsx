@@ -184,7 +184,7 @@ const CardList = () => {
                 </Button>
                 <Link
                   className="text-xs p-2 text-bl-card-heading hover:underline"
-                  href={`/products/bestsellers/id?productId=${product.id}`}
+                  href={`/products/bestsellers/productId?id=${product.id}`}
                 >
                   اطلاعات بیشتر
                 </Link>

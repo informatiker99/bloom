@@ -1,115 +1,90 @@
 "use client";
-import { Button } from "@/components/ui/button";
-import { addToCart, getUserId, incrementItem } from "@/lib/utils";
-import { createClient } from "@/utils/supabase/client";
 import Image from "next/image";
-import { useSearchParams } from "next/navigation";
-import React, { useEffect, useState } from "react";
 import espresso from "../../../../../public/coffee-machine.png";
+import { Button } from "@/components/ui/button";
+import { getProductByid, getUserId } from "@/lib/utils";
+import { createClient } from "@/utils/supabase/client";
+import { useSearchParams } from "next/navigation";
+import { useEffect, useState } from "react";
+import Icon from "@/components/ui/icon";
+
 type Product = {
-  category_id: string; // UUID for the category
-  created_at: string; // ISO timestamp
-  description: string; // Description in Persian
-  id: string; // UUID for the product
-  image_url: string; // URL for the product image
-  name: string; // Name of the product in Persian
-  price: number; // Price of the product
-  stock: number; // Available stock quantity
-  weight: string; // Weight of the product as a string
+  category_id: string;
+  created_at: string;
+  description: string;
+  id: string;
+  image_url: string;
+  name: string;
+  price: number;
+  stock: number;
+  weight: string;
 };
 
-const page = () => {
-  const productId = useSearchParams().get("productId");
+export default function Page() {
+  const searchParams = useSearchParams();
+  const productId = searchParams.get("id");
   const initialState = {
     productItem: {} as Product,
-    loading: false,
-    itemCount: 1,
+    itemCount: 1 as number,
   };
   const [state, setState] = useState(initialState);
-  const { productItem, loading, itemCount } = state;
+  const { productItem, itemCount } = state;
 
-  // const fetchProduct = async () => {
-  //   try {
-  //     const supabase = await createClient();
-  //     const product = await getProductById(supabase, productId);
-  //     setState((prev) => ({ ...prev, productItem: product }));
-  //     console.log(product);
-  //   } catch (error) {
-  //     console.log(error);
-  //   }
-  // };
+  console.log(productId);
+  const fetchProduct = async () => {
+    try {
+      const supabase = await createClient();
+      const res = await getProductByid(supabase, productId);
+      console.log(res);
+      setState((prev) => ({ ...prev, productItem: res }));
+    } catch (error) {}
+  };
 
   useEffect(() => {
-    const fetchData = async () => {
-      // await fetchProduct();
-    };
-    fetchData();
+    fetchProduct();
   }, []);
 
-  const handleIncrement = async () => {
-    try {
-      const supabase = createClient(); // Initialize the Supabase client
-      const userId = await getUserId(); // Fetch the user ID
-
-      // Call addToCart with correct argument order: userId first, productId second
-      const result = await addToCart(
-        supabase,
-        userId.id, // Pass user ID first
-        productItem.id, // Pass product ID second
-        itemCount // Pass the quantity
-      );
-
-      console.log("Cart updated successfully:", result);
-    } catch (err) {
-      console.error("Failed to increment item count:", err.message);
-    }
-  };
+  const handleIncrement = () => {};
   return (
-    <div className=" w-full gird grid-cols-1 md:grid-cols-2">
-      <div>
-        <div className="w-full flex justify-center relative border">
-          <Image
-            src={productItem?.image_url}
-            alt="coffee-image"
-            width={200}
-            height={200}
-          />
+    <div className="w-full p-4 ">
+      <div className="w-full grid grid-cols-1 md:grid-cols-2">
+        <div>
+          <div className="flex justify-center relative border">
+            <Image
+              src={productItem?.image_url}
+              alt="coffee-image"
+              width={200}
+              height={200}
+            />
+          </div>
+          <div className="w-full flex flex-col p-4 gap-2">
+            <p className="text-xs md:text-sm ">مناسب برای دستگاه های </p>
+            {/* <Image src={espresso} width={40} height={40} alt="image" /> */}
+            <p className="text-xs md:text-sm text-bl-card-heading">موکاپات </p>
+            <p className="text-xs md:text-sm text-bl-card-heading">
+              قهوه ساز خانگی
+            </p>
+            <p className="text-xs md:text-sm text-bl-card-heading">
+              قهوه سار فرنچ پرس
+            </p>
+          </div>
         </div>
-        <div className="w-full flex flex-col ">
-          <p className="text-sm">مناسب برای عصار ه گیری</p>
-          <Image src={espresso} width={40} height={40} alt="image"></Image>
-        </div>
-        <div className="flex items-center ">
-          <Button
-            size="sm"
-            variant="link"
-            onClick={() =>
-              setState((prev) => ({ ...prev, itemCount: itemCount + 1 }))
-            }
-          >
-            +
-          </Button>
-          <span className="px-2 ">{itemCount}</span>
-          <Button
-            size="sm"
-            variant="link"
-            onClick={() =>
-              setState((prev) => ({
-                ...prev,
-                itemCount: itemCount > 1 ? itemCount - 1 : 1,
-              }))
-            }
-          >
-            -
-          </Button>
-          <Button onClick={() => handleIncrement()}>افزودن به سبد خرید</Button>
+        <div className="w-full flex py-2 px-5 items-center ">
+          <p className="text-sm">{productItem.description}</p>
         </div>
       </div>
-      <div className="w-full flex p-2">
-        <p className="text-sm">{productItem.description}</p>
+      <div className="flex flex-col md:flex-row items-center gap-2">
+        <Button>افزودن به سبد خرید</Button>
+        <div className="flex items-center">
+          <Button variant="ghost" size="sm" onClick={() => handleIncrement()}>
+            <Icon name="plus"></Icon>
+          </Button>
+          <span className="p-2 border">{itemCount}</span>
+          <Button variant="ghost" size="sm" onClick={() => handleIncrement()}>
+            <Icon name="minus"></Icon>
+          </Button>
+        </div>
       </div>
     </div>
   );
-};
-
-export default page;
+}

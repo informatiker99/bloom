@@ -1,4 +1,5 @@
 import { createClient } from "@/utils/supabase/client";
+import { SupabaseClient } from "@supabase/supabase-js";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 
@@ -213,6 +214,26 @@ const decrementItem = async (supabase, productId, userId) => {
   }
 };
 
+// Helper function to getProductByid
+
+const getProductByid = async (supabase: SupabaseClient, productId) => {
+  const { data, error } = await supabase
+    .from("products")
+    .select("*")
+    .eq("id", productId)
+    .single(); 
+
+  if (error) {
+    throw new Error(`Error fetching product: ${error.message}`);
+  }
+
+  if (!data) {
+    throw new Error("Product not found");
+  }
+
+  return data;
+};
+
 export {
   fetchShoppingCartItems,
   fetchProductStock,
@@ -223,4 +244,5 @@ export {
   addToCart,
   incrementItem,
   decrementItem,
+  getProductByid,
 };
