@@ -2,10 +2,10 @@
 import Image from "next/image";
 import espresso from "../../../../../public/coffee-machine.png";
 import { Button } from "@/components/ui/button";
-import { getProductByid, getUserId } from "@/lib/utils";
+import { addToCart, getProductByid, getUserId } from "@/lib/utils";
 import { createClient } from "@/utils/supabase/client";
 import { useSearchParams } from "next/navigation";
-import { useEffect, useState } from "react";
+import { FormEvent, useEffect,  useState } from "react";
 import Icon from "@/components/ui/icon";
 
 type Product = {
@@ -44,7 +44,25 @@ export default function Page() {
     fetchProduct();
   }, []);
 
-  const handleIncrement = () => {};
+  const handleAddToCard = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const supabase = await createClient();
+    const userId = await getUserId();
+    console.log("userId:", userId.id);
+    await addToCart(supabase, userId.id, productItem.id, itemCount);
+  };
+  console.log("productId:", productItem.id);
+  console.log("quantity:", itemCount);
+  
+  const handleIncrement = () => {
+    setState((prev) => ({ ...prev, itemCount: itemCount + 1 }));
+  };
+  const handleDecrement = () => {
+    setState((prev) => ({
+      ...prev,
+      itemCount: itemCount > 1 ? itemCount - 1 : 1,
+    }));
+  };
   return (
     <div className="w-full p-4 ">
       <div className="w-full grid grid-cols-1 md:grid-cols-2">
@@ -73,18 +91,34 @@ export default function Page() {
           <p className="text-sm">{productItem.description}</p>
         </div>
       </div>
-      <div className="flex flex-col md:flex-row items-center gap-2">
+      <form
+        className="flex flex-col md:flex-row items-center gap-2 pt-7"
+        onSubmit={(e) => handleAddToCard(e)}
+      >
         <Button>افزودن به سبد خرید</Button>
         <div className="flex items-center">
-          <Button variant="ghost" size="sm" onClick={() => handleIncrement()}>
+          <Button
+            variant="ghost"
+            size="sm"
+            type="button"
+            onClick={() => handleIncrement()}
+          >
             <Icon name="plus"></Icon>
           </Button>
-          <span className="p-2 border">{itemCount}</span>
-          <Button variant="ghost" size="sm" onClick={() => handleIncrement()}>
+          <input
+            className="p-2 border w-10 outline-blue-400 "
+            value={itemCount}
+          ></input>
+          <Button
+            variant="ghost"
+            size="sm"
+            type="button"
+            onClick={() => handleDecrement()}
+          >
             <Icon name="minus"></Icon>
           </Button>
         </div>
-      </div>
+      </form>
     </div>
   );
 }

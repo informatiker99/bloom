@@ -138,10 +138,11 @@ const fetchUserOrders = async (supabase, userId) => {
 const addToCart = async (supabase, userId, productId, quantity) => {
   const { data, error } = await supabase
     .from("shopping_cart")
-    .insert([{ user_id: userId, product_id: productId, quantity }])
-    .onConflict(["user_id", "product_id"]) // Prevent overwriting existing rows
-    .merge(); // Update the quantity if the row already exists
-
+    .upsert(
+      { user_id: userId, product_id: productId, quantity },
+      { onConflict: ["user_id", "product_id"] } // Ensure row uniqueness
+    )
+    .select();
   if (error) {
     console.error("Error adding to cart:", error.message);
     throw new Error("Failed to add to cart");
@@ -219,9 +220,14 @@ const decrementItem = async (supabase, productId, userId) => {
 const getProductByid = async (supabase: SupabaseClient, productId) => {
   const { data, error } = await supabase
     .from("products")
-    .select("*")
+    .select(
+      `
+      *,
+      productattributes(*)
+    `
+    )
     .eq("id", productId)
-    .single(); 
+    .single();
 
   if (error) {
     throw new Error(`Error fetching product: ${error.message}`);

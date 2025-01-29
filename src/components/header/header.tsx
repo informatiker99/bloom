@@ -25,7 +25,7 @@ const RecursiveNavigationBar = ({ menuItems }: { menuItems: any[] }) => {
         {item.children ? (
           <>
             {/* Parent Item with Dropdown */}
-            <NavigationMenuTrigger className="bg-orange-50">{item.label}</NavigationMenuTrigger>
+            <NavigationMenuTrigger className="bg-bl-porcelain-White">{item.label}</NavigationMenuTrigger>
             <NavigationMenuContent className="p-4 shadow-md rounded-md min-w-[300px] w-auto absolute z-10 mt-2">
               <ul className="space-y-2 py-2 text-start" dir="rtl">{renderMenu(item.children)}</ul>
             </NavigationMenuContent>
@@ -120,7 +120,7 @@ const Header = () => {
             },
             {
               label: "تک خاستگاه",
-              href: "/products/single-origin",
+              href: "/products/singleOrigin",
               id: 4,
             },
             {
@@ -132,11 +132,11 @@ const Header = () => {
         },
         {
           label: "دستگاه های صنعتی و خانگی",
-          href: "/products/coffee-machines",
+          href: "/products/coffeeMachines",
           id: 6,
         },
 
-        { label: "ملزومات درم آوری", href: "/products/brewing-tools", id: 7 },
+        { label: "ملزومات درم آوری", href: "/products/brewingTools", id: 7 },
         { label: "فروش عمده و سازمانی", href: "/products/wholesale", id: 8 },
       ],
     },
@@ -151,8 +151,8 @@ const Header = () => {
   ];
 
   return (
-    <header className="w-full grid grid-cols-3 items-center justify-between p-1 md:p-3 relative bg-orange-50 ">
-      <nav className=" flex items-center justify-between py-2 w-full">
+    <header className="w-full grid grid-cols-3 items-center justify-between p-0.5 md:p-3 relative bg-bl-porcelain-White border-b ">
+      <nav className=" flex items-center justify-between py-1 w-full">
         <MobileSheetHeader linkCollection={headerLinksInMobileSheet} />
         {/* <ul className="hidden md:flex">
           {headerLinks.map((linkItem) => (
@@ -174,7 +174,7 @@ const Header = () => {
         </Link>
       </div>
 
-      <div className="flex gap-3 py-2 " dir="ltr">
+      <div className="flex gap-3 py-2 ml-2" dir="ltr">
         <div className="flex  justify-evenly gap-2  w-2/4">
           <div aria-label="ProfileDropdown">
             <ProfileDropdown />
