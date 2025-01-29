@@ -1,0 +1,9 @@
+{
+    "routes": [
+      {
+        "src": "/fonts/(.*)",
+        "dest": "/public/fonts/$1"
+      }
+    ]
+  }
+  
