@@ -3,6 +3,7 @@ import React, { useState } from "react";
 import Select from "../ui/select";
 import { Slider } from "../ui/slider";
 import { Button } from "../ui/button";
+import { cn } from "@/lib/utils";
 
 const CoffeeCraft = () => {
   const coffeeBeanTypes = [
@@ -61,50 +62,89 @@ const CoffeeCraft = () => {
     setCustomBlend((prev) => ({ ...prev, origin: value }));
   };
 
+  const videos = [
+    "video/harvest1.mp4",
+    "video/harvest2.mp4",
+    "video/roast1.mp4",
+  ];
+  const [activeIndex, setActiveIndex] = useState(null);
+
+  const handleSize = (index) => {
+    setActiveIndex((prevIndex) => (prevIndex === index ? null : index));
+  };
   return (
-    <div className="flex flex-col gap-3">
-      <Select
-        options={coffeeBeanTypes}
-        onSelect={(value) => handleSetType(value)}
-        caption={"نوع دانه"}
-      />
-      {
-        <>
-          <div>
-            <label>درصد عربیکا</label>
-            <p>{arabicaValue}%</p>
-            <Slider
-              value={[arabicaValue]}
-              max={100}
-              step={5}
-              onValueChange={handleArabicaChange}
-            />
-          </div>
-          <div>
-            <label>درصد روبوستا</label>
-            <p>{robustaValue}%</p>
-            <Slider
-              value={[robustaValue]}
-              max={100}
-              step={5}
-              onValueChange={handleRobustaChange}
-            />
-          </div>
-        </>
-      }
+    <div className="flex flex-col  md:flex-row w-full justify-center ">
+      <div className="flex flex-col gap-3">
+        <Select
+          options={coffeeBeanTypes}
+          onSelect={(value) => handleSetType(value)}
+          caption={"نوع دانه"}
+        />
+        {
+          <>
+            <div>
+              <label>درصد عربیکا</label>
+              <p>{arabicaValue}%</p>
+              <Slider
+                value={[arabicaValue]}
+                max={100}
+                step={5}
+                onValueChange={handleArabicaChange}
+              />
+            </div>
+            <div>
+              <label>درصد روبوستا</label>
+              <p>{robustaValue}%</p>
+              <Slider
+                value={[robustaValue]}
+                max={100}
+                step={5}
+                onValueChange={handleRobustaChange}
+              />
+            </div>
+          </>
+        }
 
-      <Select
-        options={roastLevel}
-        onSelect={(value) => handleRoastLevel(value)}
-        caption={"درجه برشته کاری"}
-      />
-      <Select
-        options={origin}
-        onSelect={(value) => handleOrigin(value)}
-        caption={"خاستگاه"}
-      />
+        <Select
+          options={roastLevel}
+          onSelect={(value) => handleRoastLevel(value)}
+          caption={"درجه برشته کاری"}
+        />
+        <Select
+          options={origin}
+          onSelect={(value) => handleOrigin(value)}
+          caption={"خاستگاه"}
+        />
 
-      <Button onClick={() => console.log(customBlend)}> بررسی و پرداخت</Button>
+        <Button onClick={() => console.log(customBlend)}>
+          {" "}
+          بررسی و پرداخت
+        </Button>
+      </div>
+
+      <div className="flex flex-col md:flex-row gap-2 p-4 w-full mx-auto ">
+        {videos.map((item, index) => (
+          <div
+            key={index}
+            className={cn(
+              "transition-all duration-500 overflow-hidden rounded-sm cursor-pointer bg-gray-200",
+              activeIndex === index
+                ? "h-48 w-full md:h-full md:w-1/2"
+                : "h-20 w-full md:h-full md:w-1/6"
+            )}
+            onClick={() => handleSize(index)}
+          >
+            <video
+              autoPlay
+              loop
+              muted
+              playsInline
+              src={item}
+              className="object-cover w-full h-full brightness-75"
+            ></video>
+          </div>
+        ))}
+      </div>
     </div>
   );
 };
