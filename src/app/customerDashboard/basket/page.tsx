@@ -124,7 +124,7 @@ const Basket = () => {
   useEffect(() => {
     const calculateTotalPrice = () => {
       const total = orderItems.reduce((total, order) => {
-        return total + order.products.price * order.quantity;
+        return total + (order.products?.price || 0) * order.quantity;
       }, 0);
       setState((prev) => ({ ...prev, totalPrice: total }));
     };
