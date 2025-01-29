@@ -25,7 +25,7 @@ const CustomSelect = ({ options, onSelect, caption }: SelectProps) => {
   };
   const selectRef = useRef(null);
   UseClickOutside(selectRef, () => setIsOpen(false));
-  
+
   return (
     <div className="relative flex flex-col w-[200px]  text-sm" ref={selectRef}>
       {caption && <label className="text-sm ">{caption}</label>}
@@ -33,7 +33,7 @@ const CustomSelect = ({ options, onSelect, caption }: SelectProps) => {
         className="flex justify-between items-center w-full py-2 pl-2 pr-2  text-gray-900 bg-white border border-gray-300  text-start "
         onClick={() => setIsOpen(!isOpen)}
       >
-        {selectedValue || "Select a Coffee"}
+        {selectedValue || "انتخاب کنید"}
         <Icon name={isOpen ? "chevron-down" : "chevron-left"}></Icon>
       </button>
       {isOpen && (
@@ -41,7 +41,7 @@ const CustomSelect = ({ options, onSelect, caption }: SelectProps) => {
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -10 }}
-          transition={{ duration: 0.05 }}
+          transition={{ duration: 0.09 }}
           className="absolute left-0 w-full mt-1 bg-white border border-gray-300  shadow-lg text-start z-10 "
         >
           {options.map((item) => (
