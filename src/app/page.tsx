@@ -13,6 +13,7 @@ import img2 from "../../public/slogan/Roasting (1).png";
 import img3 from "../../public/slogan/Source.webp";
 import img4 from "../../public/slogan/cup.png";
 import Link from "next/link";
+import CoffeeCraft from "@/components/sections/coffeeCraft";
 
 const page = () => {
   return (
@@ -34,11 +35,17 @@ const page = () => {
         <CardList></CardList>
         <div className="w-full flex justify-center p-4 ">
           <Button variant={"ghost"} className="border ">
-            <Link href={'products/bestsellers'}>
-            
             مشاهده بیشتر
-            </Link>
           </Button>
+        </div>
+        <div className="w-full flex flex-col items-center md:py-6 md:px-8 py-3 px-4 ">
+          <Heading className="md:text-xl py-3 md:py-6 md:px-8 font-bold">
+            ترکیب قهوه ات را بساز
+          </Heading>
+          <div>
+            <Link href={"/"}>شروع کنید</Link>
+            <CoffeeCraft></CoffeeCraft>
+          </div>
         </div>
         <div className="py-10">
           <Hero imgSrc={hero2}></Hero>

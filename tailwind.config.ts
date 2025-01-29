@@ -77,6 +77,22 @@ const config: Config = {
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
       },
+      fontSize: {
+        h1: "4rem", // 64px
+        h2: "3rem", // 48px
+        h3: "2.25rem", // 36px
+        h4: "1.75rem", // 28px
+        h5: "1.5rem", // 24px
+        h6: "1.25rem", // 20px
+
+        // Body Text
+        body: "1.125rem", // 18px (Standard body text)
+        small: "0.875rem", // 14px (For small text, captions)
+        tiny: "0.75rem", // 12px (For fine print or legal text)
+
+        // Custom text sizes for specific cases
+        lead: "1.25rem", // 20px (For lead paragraphs)
+      },
     },
   },
   plugins: [require("tailwindcss-animate")],
