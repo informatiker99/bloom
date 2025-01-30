@@ -34,7 +34,7 @@ const ProfileDropdown = () => {
   return (
     <div>
       <DropdownMenu dir="rtl">
-        <DropdownMenuTrigger>
+        <DropdownMenuTrigger className="px-2">
           <Icon name="user" className="cursor-pointer" hover />
         </DropdownMenuTrigger>
         <DropdownMenuContent>

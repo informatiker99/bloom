@@ -3,7 +3,8 @@ import React, { useState } from "react";
 import Select from "../ui/select";
 import { Slider } from "../ui/slider";
 import { Button } from "../ui/button";
-import { cn } from "@/lib/utils";
+import { addCustomBlend, cn, getUserId } from "@/lib/utils";
+import { createClient } from "@/utils/supabase/client";
 
 const CoffeeCraft = () => {
   const coffeeBeanTypes = [
@@ -28,11 +29,12 @@ const CoffeeCraft = () => {
   const [robustaValue, setRobustaValue] = useState<number>(50);
 
   const [customBlend, setCustomBlend] = useState({
-    type: "",
+    granulationType: "",
     arabica: "",
     robusta: "",
     roastLevel: "",
     origin: "",
+    weight: 0,
   });
 
   const handleArabicaChange = (value: number[]) => {
@@ -51,7 +53,7 @@ const CoffeeCraft = () => {
 
   const handleSetType = (value) => {
     console.log(value);
-    setCustomBlend((prev) => ({ ...prev, type: value }));
+    setCustomBlend((prev) => ({ ...prev, granulationType: value }));
   };
   const handleRoastLevel = (value) => {
     console.log(value);
@@ -72,6 +74,28 @@ const CoffeeCraft = () => {
   const handleSize = (index) => {
     setActiveIndex((prevIndex) => (prevIndex === index ? null : index));
   };
+
+  const handleWeightChange = (value) => {
+    console.log(value[0]);
+
+    setCustomBlend((prev) => ({ ...prev, weight: value[0] }));
+  };
+
+  const handleAddtoBasket = async () => {
+    const supabase = await createClient();
+    const userId = await getUserId();
+    await addCustomBlend(
+      supabase,
+      userId.id,
+      customBlend.granulationType,
+      customBlend.arabica,
+      customBlend.robusta,
+      customBlend.origin,
+      customBlend.roastLevel,
+      customBlend.weight
+    );
+  };
+
   return (
     <div className="flex flex-col  md:flex-row w-full justify-center ">
       <div className="flex flex-col gap-3">
@@ -115,10 +139,17 @@ const CoffeeCraft = () => {
           onSelect={(value) => handleOrigin(value)}
           caption={"خاستگاه"}
         />
+        <p>{customBlend.weight}گرم</p>
+        <Slider
+          value={[customBlend.weight]}
+          max={5000}
+          step={10}
+          onValueChange={(value) => handleWeightChange(value)}
+        />
 
-        <Button onClick={() => console.log(customBlend)}>
+        <Button onClick={() => handleAddtoBasket()}>
           {" "}
-          بررسی و پرداخت
+          بررسی و افزودن به سبد
         </Button>
       </div>
 

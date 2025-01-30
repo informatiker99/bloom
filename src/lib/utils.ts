@@ -240,6 +240,38 @@ const getProductByid = async (supabase: SupabaseClient, productId) => {
   return data;
 };
 
+// Helper function to add a custom_blend coffee to custom_blend table
+
+const addCustomBlend = async (
+  supabase,
+  user_id,
+  granulationtype,
+  arabica,
+  robusta,
+  origin,
+  roastLevel,
+  weight
+) => {
+  const { data, error } = await supabase.from("custom_blend").insert([
+    {
+      user_id,
+      granulationtype,
+      arabica,
+      robusta,
+      origin,
+      roastLevel,
+      weight,
+    },
+  ]);
+  if (error) {
+    console.error("Error adding custom blend:", error.message);
+    return null;
+  }
+  console.log(data);
+
+  return data;
+};
+
 export {
   fetchShoppingCartItems,
   fetchProductStock,
@@ -251,4 +283,5 @@ export {
   incrementItem,
   decrementItem,
   getProductByid,
+  addCustomBlend,
 };

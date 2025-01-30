@@ -65,10 +65,17 @@ const ShoppingCard = () => {
       return;
     }
 
-    setShoppingCart(data || []);
-    setShoppingCartCount(count || 0);
-  };
+    const { data: customBlends, error: blendError } = await supabase
+      .from("custom_blend")
+      .select("*")
+      .eq("user_id", userId);
 
+    const shoppingCardWidthCustomBlend = [...data, customBlends];
+    setShoppingCart(shoppingCardWidthCustomBlend || []);
+    setShoppingCartCount(count || 0);
+    console.log(shoppingCardWidthCustomBlend);
+    console.log(shoppingCart);
+  };
   const fetchData = async () => {
     setLoading(true);
     const userId = await fetchUserId();
