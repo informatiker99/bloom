@@ -272,6 +272,40 @@ const addCustomBlend = async (
   return data;
 };
 
+const getAllProductsByBrand = async (
+  supabase: SupabaseClient,
+  filter: any[]
+) => {
+  console.log(filter.length);
+  if (filter.length === 0) {
+    const { data, error } = await supabase.from("products").select("*");
+
+    if (error) {
+      throw new Error("A problem occurred while fetching products.");
+    }
+    return data;
+  }
+
+  const { data, error } = await supabase
+    .from("products")
+    .select("*, brand_id (name)")
+    .in("brand_id", filter);
+
+  if (error) {
+    throw new Error("A problem occurred while fetching products.");
+  }
+
+  return data;
+};
+
+const getCoffeeBrands = async (supabase: SupabaseClient) => {
+  const { data, error } = await supabase.from("brands").select("*");
+  if (error) {
+    throw new Error("A problem occurred while fetching products.");
+  }
+  return data;
+};
+
 export {
   fetchShoppingCartItems,
   fetchProductStock,
@@ -284,4 +318,6 @@ export {
   decrementItem,
   getProductByid,
   addCustomBlend,
+  getAllProductsByBrand,
+  getCoffeeBrands,
 };

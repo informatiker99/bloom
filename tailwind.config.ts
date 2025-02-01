@@ -22,6 +22,7 @@ const config: Config = {
           "porcelain-White": "#FAFAFA",
           "light-blue": "#99D2EB",
           "light-blue-hover": "#A9D9EF",
+          border: "#E0E0E0",
         },
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",

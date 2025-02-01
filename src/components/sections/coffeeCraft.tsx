@@ -161,7 +161,7 @@ const CoffeeCraft = () => {
               "transition-all duration-500 overflow-hidden rounded-sm cursor-pointer bg-gray-200",
               activeIndex === index
                 ? "h-48 w-full md:h-full md:w-1/2"
-                : "h-20 w-full md:h-full md:w-1/6"
+                : "h-18 w-full md:h-full md:w-1/6"
             )}
             onClick={() => handleSize(index)}
           >
