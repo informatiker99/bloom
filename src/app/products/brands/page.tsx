@@ -49,7 +49,7 @@ const Brand = () => {
 
     fetchData();
 
-    console.log(filteredProductItems);
+    console.log(selectedBrands);
   }, [selectedBrands]);
 
   useEffect(() => {
@@ -103,11 +103,14 @@ const Brand = () => {
           );
         })}
       </div>
-      <div className="w-full flex flex-col  items-center gap-1 pt-5">
+      <div className="w-full flex flex-col md:flex-row items-center gap-1 pt-5">
         {filteredProductItems.length > 0 &&
-          filteredProductItems.map((product,index) => {
+          filteredProductItems.map((product, index) => {
             return (
-              <div key={index} className="flex md:flex-col-reverse md:items-center md:w-1/3 border border-bl-border p-2 w-full justify-between ">
+              <div
+                key={index}
+                className="flex md:flex-col-reverse md:items-center md:w-1/4 border border-bl-border p-2 w-full justify-between "
+              >
                 <div className="flex flex-col items-center py-1">
                   <h3 className="text-xs md:text-sm p-1 font-bold text-start">
                     {product.name}
