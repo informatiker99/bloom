@@ -65,16 +65,20 @@ const ShoppingCard = () => {
       return;
     }
 
-    const { data: customBlends, error: blendError } = await supabase
+    const {
+      data: customBlends,
+      error: blendError,
+      count: blendCount,
+    } = await supabase
       .from("custom_blend")
-      .select("*")
+      .select("*", { count: "exact" })
       .eq("user_id", userId);
 
-    const shoppingCardWidthCustomBlend = [...data, customBlends];
+    const shoppingCardWidthCustomBlend = [...data, ...customBlends]; // use spread syntax to copy the elements not the collection
     setShoppingCart(shoppingCardWidthCustomBlend || []);
-    setShoppingCartCount(count || 0);
+    setShoppingCartCount(count + blendCount || 0);
     console.log(shoppingCardWidthCustomBlend);
-    console.log(shoppingCart);
+    console.log(customBlends);
   };
   const fetchData = async () => {
     setLoading(true);

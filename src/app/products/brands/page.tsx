@@ -64,6 +64,7 @@ const Brand = () => {
   const handleAddtoCart = async (brandItem) => {
     const supabase = await createClient();
     const userId = await getUserId();
+    console.log(brandItem);
 
     await addToCart(supabase, userId.id, brandItem.id, 1);
   };
@@ -119,10 +120,7 @@ const Brand = () => {
                     تومان {product.price}{" "}
                   </span>
                   <div className="pt-4">
-                    <Button
-                      size="sm"
-                      onClick={(brandItem) => handleAddtoCart(brandItem)}
-                    >
+                    <Button size="sm" onClick={() => handleAddtoCart(product)}>
                       افزودن به سبد خرید
                     </Button>
                   </div>
